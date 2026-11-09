@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/aeh-logo.png" alt="Adam El Harouchi" width="260">
+
 # Adam El Harouchi
 
 **Finance · Business Analytics · Strategic Consulting**

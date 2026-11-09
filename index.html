@@ -1,194 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adam El Harouchi</title>
-<meta name="description" content="Adam El Harouchi — finance, business analytics, and strategic consulting. Featuring AnalytIQ, an AI-powered analytics learning platform.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
-<style>
-  :root{
-    --bg:#fbfbfa; --surface:#fff; --surface-2:#f4f4f2; --border:#e3e2de;
-    --text:#1a1a18; --text-dim:#5c5b56; --text-faint:#8a8984;
-    --accent:#1f5c4d; --accent-soft:#e8f0ed; --accent-text:#1f5c4d; --on-accent:#fff;
-    --nav-h:52px; --maxw:900px;
-    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
-    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
-  }
-  @media (prefers-color-scheme:dark){
-    :root:not([data-theme="light"]){
-      --bg:#121311; --surface:#1b1d1a; --surface-2:#232622; --border:#32352f;
-      --text:#eceae4; --text-dim:#a8a69e; --text-faint:#7a7872;
-      --accent:#6bbfa4; --accent-soft:#1c2b26; --accent-text:#8fd4bb; --on-accent:#0f1512;
-    }
-  }
-  :root[data-theme="dark"]{
-    --bg:#121311; --surface:#1b1d1a; --surface-2:#232622; --border:#32352f;
-    --text:#eceae4; --text-dim:#a8a69e; --text-faint:#7a7872;
-    --accent:#6bbfa4; --accent-soft:#1c2b26; --accent-text:#8fd4bb; --on-accent:#0f1512;
-  }
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:calc(var(--nav-h) + 14px)}
-  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
-  body{margin:0; background:var(--bg); color:var(--text);
-    font-family:var(--sans); font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased}
-  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 16px}
-  a{color:var(--accent-text); text-decoration:none}
-  a:hover{text-decoration:underline}
-  :focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:6px}
-  .skip{position:absolute; left:-9999px}
-  .skip:focus{left:8px; top:8px; z-index:100; background:var(--surface); padding:8px 14px;
-    border:1px solid var(--accent); border-radius:8px}
-
-  /* ---------- nav ---------- */
-  .nav{position:sticky; top:0; z-index:50; height:var(--nav-h);
-    background:color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter:saturate(180%) blur(12px); -webkit-backdrop-filter:saturate(180%) blur(12px);
-    border-bottom:1px solid var(--border)}
-  .nav-in{max-width:var(--maxw); margin:0 auto; padding:0 16px; height:100%;
-    display:flex; align-items:center; gap:16px}
-  .nav-name{font-weight:650; letter-spacing:-.01em; color:var(--text); white-space:nowrap}
-  .nav-links{display:flex; gap:4px; margin-left:auto; align-items:center;
-    overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none}
-  .nav-links::-webkit-scrollbar{display:none}
-  .nav-links a{padding:5px 10px; border-radius:7px; font-size:.86rem; font-weight:500;
-    color:var(--text-dim); white-space:nowrap}
-  .nav-links a:hover{background:var(--surface-2); color:var(--text); text-decoration:none}
-  .nav-links a.active{color:var(--accent-text); background:var(--accent-soft)}
-  .theme-btn{flex:none; width:30px; height:30px; border-radius:7px; border:1px solid var(--border);
-    background:var(--surface); color:var(--text); cursor:pointer; font-size:13px;
-    display:grid; place-items:center; margin-left:4px}
-  .theme-btn:hover{border-color:var(--accent)}
-  @media (max-width:640px){
-    .nav-name{display:none}
-    .nav-links{margin-left:0;
-      -webkit-mask-image:linear-gradient(to right,#000 86%,transparent);
-      mask-image:linear-gradient(to right,#000 86%,transparent)}
-  }
-
-  /* ---------- hero ---------- */
-  header{padding:54px 0 38px; border-bottom:1px solid var(--border)}
-  h1{margin:0 0 10px; font-size:clamp(2rem,6vw,3rem); line-height:1.08;
-     letter-spacing:-.028em; font-weight:650}
-  .tagline{margin:0 0 6px; color:var(--text-dim); font-size:clamp(1rem,2.5vw,1.15rem)}
-  .school{margin:0 0 20px; color:var(--text-faint); font-size:.9rem}
-  .pitch{margin:0 0 26px; color:var(--text-dim); max-width:620px; font-size:1.02rem}
-  .cta{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:14px}
-  .cta-label{width:100%; font-size:.7rem; text-transform:uppercase; letter-spacing:.1em;
-    color:var(--text-faint); font-weight:650; margin-bottom:-2px}
-  .btn{display:inline-flex; align-items:center; gap:7px; padding:10px 17px; border-radius:9px;
-    background:var(--accent); color:var(--on-accent); font-weight:600; font-size:.9rem;
-    border:1px solid var(--accent)}
-  .btn:hover{text-decoration:none; opacity:.9}
-  .btn.ghost{background:var(--surface); color:var(--text); border-color:var(--border)}
-  .btn.ghost:hover{border-color:var(--accent); background:var(--accent-soft); opacity:1}
-  .btn .ico{font-size:.95em; opacity:.85}
-  .meta-links{display:flex; flex-wrap:wrap; gap:14px; font-size:.88rem; color:var(--text-faint)}
-
-  main{padding:40px 0 10px}
-
-  /* ---------- AnalytIQ, standalone ---------- */
-  .feature-label{font-size:.7rem; text-transform:uppercase; letter-spacing:.1em;
-    color:var(--text-faint); font-weight:650; margin:0 0 10px}
-  .featured{background:var(--surface); border:1px solid var(--border);
-    border-radius:14px; overflow:hidden; margin-bottom:12px}
-  .featured .shot{display:block; border-bottom:1px solid var(--border); line-height:0}
-  .featured .shot img{width:100%; height:auto; display:block}
-  .featured .body{padding:clamp(20px,3.5vw,30px)}
-  .badge{display:inline-block; padding:3px 10px; border-radius:999px;
-    background:var(--accent-soft); color:var(--accent-text); font-size:.68rem; font-weight:650;
-    text-transform:uppercase; letter-spacing:.09em; margin-bottom:12px}
-  .featured h2{margin:0 0 4px; font-size:clamp(1.5rem,4vw,2rem); letter-spacing:-.025em}
-  .featured .live{margin:0 0 16px; font-size:.88rem; color:var(--text-faint)}
-  .featured p{margin:0 0 18px; color:var(--text-dim)}
-  .featured p strong{color:var(--text); font-weight:600}
-  .specs{display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
-    background:var(--border); border:1px solid var(--border);
-    border-radius:10px; overflow:hidden; margin-bottom:20px}
-  @media (max-width:700px){ .specs{grid-template-columns:repeat(2,1fr)} }
-  @media (max-width:420px){ .specs{grid-template-columns:1fr} }
-  .spec{background:var(--surface-2); padding:12px 14px}
-  .spec dt{font-size:.66rem; text-transform:uppercase; letter-spacing:.09em;
-    color:var(--text-faint); font-weight:650; margin-bottom:3px}
-  .spec dd{margin:0; font-size:.85rem; line-height:1.45}
-  .spec dd .n{font-family:var(--mono); font-weight:600}
-  .alsobuilt{font-size:.85rem; color:var(--text-faint); margin:0 0 34px; padding-left:2px}
-  .alsobuilt b{color:var(--text-dim); font-weight:650}
-
-  /* ---------- dropdown sections ---------- */
-  .acc{border:1px solid var(--border); border-radius:12px; background:var(--surface);
-    margin-bottom:10px; overflow:hidden}
-  .acc[open]{border-color:var(--accent)}
-  .acc summary{
-    list-style:none; cursor:pointer; padding:16px 18px;
-    display:flex; align-items:center; gap:13px; user-select:none;
-  }
-  .acc summary::-webkit-details-marker{display:none}
-  .acc summary:hover{background:var(--surface-2)}
-  .acc[open] summary{border-bottom:1px solid var(--border)}
-  .chev{flex:none; width:22px; height:22px; display:grid; place-items:center;
-    color:var(--accent-text); font-size:.72rem; transition:transform .18s ease;
-    border:1px solid var(--border); border-radius:6px; background:var(--bg)}
-  .acc[open] .chev{transform:rotate(90deg)}
-  @media (prefers-reduced-motion:reduce){ .chev{transition:none} }
-  .acc-title{font-size:1.12rem; font-weight:650; letter-spacing:-.018em}
-  .acc-count{font-size:.76rem; color:var(--text-faint); font-weight:500;
-    background:var(--surface-2); border:1px solid var(--border);
-    padding:1px 8px; border-radius:999px; white-space:nowrap}
-  .acc-blurb{margin-left:auto; font-size:.84rem; color:var(--text-faint); text-align:right}
-  @media (max-width:720px){ .acc-blurb{display:none} }
-  .acc-body{padding:16px 18px 18px}
-
-  .projects{display:grid; gap:9px}
-  .card{display:block; background:var(--bg); border:1px solid var(--border);
-    border-radius:10px; padding:14px 16px; color:var(--text);
-    transition:border-color .15s, transform .12s}
-  .card:hover{border-color:var(--accent); text-decoration:none; transform:translateY(-1px)}
-  .card-top{display:flex; flex-wrap:wrap; gap:8px; align-items:baseline; margin-bottom:4px}
-  .card-title{font-weight:600; font-size:.99rem; letter-spacing:-.01em}
-  .tag{font-size:.65rem; font-weight:600; text-transform:uppercase; letter-spacing:.07em;
-    color:var(--accent-text); background:var(--accent-soft);
-    padding:2px 8px; border-radius:999px; white-space:nowrap}
-  .card-result{margin:0; font-size:.88rem; color:var(--text-dim); line-height:1.5}
-  .card-result .n{font-family:var(--mono); color:var(--text); font-weight:600}
-  .acc-foot{display:flex; flex-wrap:wrap; gap:10px 18px; align-items:baseline;
-    margin-top:14px; padding-top:13px; border-top:1px solid var(--border)}
-  .acc-skills{margin:0; font-size:.82rem; color:var(--text-faint); line-height:1.65; flex:1 1 320px}
-  .acc-skills b{color:var(--text-dim); font-weight:650}
-  .acc-all{font-size:.84rem; font-weight:500; white-space:nowrap}
-
-  .grp{margin:0 0 9px; font-size:.68rem; text-transform:uppercase; letter-spacing:.1em;
-    color:var(--text-faint); font-weight:650}
-  .projects + .grp{margin-top:20px}
-
-  /* ---------- experience ---------- */
-  .card.role{cursor:default}
-  .card.role:hover{border-color:var(--border); transform:none}
-  .card.role .when{margin-left:auto; font-size:.78rem; color:var(--text-faint); white-space:nowrap}
-  .bullets{margin:8px 0 0; padding-left:18px; color:var(--text-dim); font-size:.89rem; line-height:1.6}
-  .bullets li{margin-bottom:5px}
-  .bullets b{color:var(--text); font-weight:650}
-  .card.role .prev{margin:6px 0 0; font-size:.8rem; color:var(--text-faint)}
-  .card.role .prev b{color:var(--text-dim); font-weight:600}
-  .card.role .note{margin:10px 0 0; font-size:.78rem; color:var(--text-faint); font-style:italic}
-  @media (max-width:560px){ .card.role .when{margin-left:0; width:100%} }
-
-  /* ---------- leadership ---------- */
-  .lead{margin:34px 0 0}
-  .lead h2{font-size:1.12rem; margin:0 0 4px; letter-spacing:-.018em}
-  .lead p.sub{margin:0 0 14px; color:var(--text-dim); font-size:.92rem}
-  .lead-list{display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:0}
-  .lead-list li{background:var(--surface); border:1px solid var(--border); border-radius:9px;
-    padding:9px 13px; font-size:.87rem}
-  .lead-list .role{font-weight:600}
-  .lead-list .org{color:var(--text-faint)}
-
-  footer{padding:46px 0 56px; margin-top:40px; border-top:1px solid var(--border); text-align:center}
-  footer .f-title{margin:0 0 16px; font-size:1.05rem; font-weight:600}
-  footer .cta{justify-content:center}
-  footer .meta-links{justify-content:center; margin-top:14px}
-  @media (max-width:520px){ header{padding:40px 0 30px} main{padding:30px 0 6px} }
-</style>
+<meta name="description" content="Adam El Harouchi — finance, analytics and AI-built products. Founder of AnalytIQ, an AI analytics learning platform in use at Hult.">
+<meta property="og:title" content="Adam El Harouchi"><meta property="og:type" content="website">
+<meta property="og:description" content="Finance, analytics and AI-built products. Founder of AnalytIQ.">
+<meta property="og:image" content="https://adam-elharouchi.github.io/portfolio/assets/aeh-logo.png">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
@@ -196,7 +20,7 @@
 
 <nav class="nav" aria-label="Sections">
   <div class="nav-in">
-    <span class="nav-name">Adam El Harouchi</span>
+    <a class="brand" href="#top"><img src="assets/aeh-mark.png" alt="AEH"><span class="bn">Adam El Harouchi</span></a>
     <div class="nav-links">
       <a href="#analytiq">Ventures</a>
       <a href="#finance">Finance &amp; Strategy</a>
@@ -207,31 +31,33 @@
   </div>
 </nav>
 
-<header>
+<header id="top">
   <div class="wrap">
-    <h1>Adam El Harouchi</h1>
-    <p class="tagline">Finance&nbsp;· Business Analytics&nbsp;· Strategic Consulting</p>
-    <p class="school">BBA Finance &amp; Business Analytics (STEM) · Hult International Business School, Boston</p>
+    <img class="hero-logo" src="assets/aeh-logo.png" alt="Adam El Harouchi">
+    <span class="status"><span class="dot"></span>AVAILABLE FROM DEC 2026</span>
+    <h1>Finance, analytics<br>and things I <span class="grad">actually ship</span>.</h1>
     <p class="pitch">
-      I work at the intersection of financial analysis and applied data science — valuation and
-      forensic accounting on one side, machine learning and strategy work on the other. Every
-      project below has a write-up covering the method, the measured result, and the limitations.
+      I work where financial analysis meets applied data science — valuation and forensic
+      accounting on one side, machine learning and production software on the other. Every
+      project below has a write-up covering the method, the measured result, and the limits.
     </p>
 
     <div class="cta">
-      <span class="cta-label">Download my resume</span>
-      <a class="btn" href="resume/Adam-El-Harouchi-Resume-Finance.pdf">
-        <span class="ico">↓</span> Finance Resume
-      </a>
-      <a class="btn ghost" href="resume/Adam-El-Harouchi-Resume-Business-Analytics.pdf">
-        <span class="ico">↓</span> Business Analytics Resume
-      </a>
+      <a class="btn" href="resume/Adam-El-Harouchi-Resume-Finance.pdf"><span class="ico">↓</span> Finance Resume</a>
+      <a class="btn ghost" href="resume/Adam-El-Harouchi-Resume-Business-Analytics.pdf"><span class="ico">↓</span> Analytics Resume</a>
     </div>
-
     <div class="meta-links">
       <a href="https://www.linkedin.com/in/adam-el-harouchi">LinkedIn</a>
       <a href="https://github.com/adam-elharouchi">GitHub</a>
-      <a href="mailto:adamelharouchi5@gmail.com">adamelharouchi5@gmail.com</a>
+      <a href="https://myanalytiq.com">myanalytiq.com</a>
+      <a href="mailto:adamelharouchi5@gmail.com">Email</a>
+    </div>
+
+    <div class="stats rv">
+      <div class="stat"><div class="v">19</div><div class="k">Projects</div></div>
+      <div class="stat"><div class="v">41</div><div class="k">AnalytIQ users</div></div>
+      <div class="stat"><div class="v">$500K+</div><div class="k">Proposals approved</div></div>
+      <div class="stat"><div class="v">800+</div><div class="k">Assets migrated</div></div>
     </div>
   </div>
 </header>
@@ -239,45 +65,38 @@
 <main id="main">
 <div class="wrap">
 
-  <!-- ===== AnalytIQ — standalone ===== -->
-  <p class="feature-label" id="analytiq">Entrepreneurial Endeavors</p>
-  <article class="featured">
+  <p class="eyebrow" id="analytiq">Entrepreneurial Endeavors</p>
+  <article class="featured rv">
     <a class="shot" href="https://myanalytiq.com">
       <img src="01-analytiq/screenshots/01-landing-hero.jpg" width="800" height="600"
-           alt="AnalytIQ landing page: Your syllabus. Interactive labs. In under 60 seconds."
-           loading="lazy">
+           alt="AnalytIQ landing page: Your syllabus. Interactive labs. In under 60 seconds." loading="lazy">
     </a>
     <div class="body">
       <span class="badge">Founder &amp; sole developer</span>
       <h2>AnalytIQ</h2>
-      <p class="live">
-        Live at <a href="https://myanalytiq.com">myanalytiq.com</a>
-        · <a href="https://github.com/adam-elharouchi/AnalytIQ">source</a>
-      </p>
+      <p class="live">myanalytiq.com · <a href="https://github.com/adam-elharouchi/AnalytIQ">source</a></p>
       <p>
-        Analytics professors can't assign much code, because grading it means either reading
-        every submission by hand or comparing it to a reference answer as text — and text
-        comparison doesn't measure correctness. AnalytIQ takes a professor's own chapter,
-        generates exercises <strong>with executable test cases</strong> from it, and scores
-        submissions by <strong>running the code and checking the actual output</strong>. It
-        plugs into an institution's existing LMS over LTI 1.3, so students never create an
-        account and grades flow straight back to the gradebook.
+        Analytics professors can't assign much code, because grading it means either reading every
+        submission by hand or comparing it to a reference answer as text — and text comparison
+        doesn't measure correctness. AnalytIQ takes a professor's own chapter, generates exercises
+        <strong>with executable test cases</strong> from it, and scores submissions by
+        <strong>running the code and checking the actual output</strong>. It plugs into an
+        institution's existing LMS over LTI 1.3, so students never create an account and grades
+        flow straight back to the gradebook.
       </p>
-      <p>
-        <strong>In use at Hult:</strong> 4 professors across 5 classes, 41 registered users, and
+      <p class="traction">
+        <strong>In use at Hult</strong> — 4 professors across 5 classes, 41 registered users, and
         <strong>83 exercises generated</strong> from their own course material.
       </p>
       <dl class="specs">
         <div class="spec"><dt>Stack</dt><dd>Flask · PostgreSQL · Redis + Celery · Gemini</dd></div>
         <div class="spec"><dt>Built</dt><dd><span class="n">710</span> commits · <span class="n">66</span> test files</dd></div>
         <div class="spec"><dt>Python</dt><dd><span class="n">~39,800</span> lines</dd></div>
-        <div class="spec"><dt>In use</dt><dd><span class="n">4</span> professors · <span class="n">5</span> classes · <span class="n">41</span> users</dd></div>
-        <div class="spec"><dt>Languages graded</dt><dd>Python · R · JS · SQL · Java</dd></div>
+        <div class="spec"><dt>Graded</dt><dd>Python · R · JS · SQL · Java</dd></div>
         <div class="spec"><dt>Auth</dt><dd>JWT · OIDC SSO · LTI 1.3</dd></div>
+        <div class="spec"><dt>Sandbox</dt><dd>subprocess · RLIMIT · import blocklists</dd></div>
       </dl>
-      <a class="btn" href="https://github.com/adam-elharouchi/portfolio/tree/main/01-analytiq">
-        Read the full write-up →
-      </a>
+      <a class="btn" href="https://github.com/adam-elharouchi/portfolio/tree/main/01-analytiq">Read the full write-up →</a>
     </div>
   </article>
   <p class="alsobuilt">
@@ -285,17 +104,16 @@
     <a href="https://github.com/adam-elharouchi/portfolio/tree/main/05-software/budgeting-app">a personal finance dashboard</a>
     with live Plaid bank linking, and
     <a href="https://github.com/adam-elharouchi/portfolio/tree/main/05-software/interview-simulator">a voice interview simulator</a>
-    built on the Claude API.
+    on the Claude API.
   </p>
 
-  <p class="feature-label">Project work — open any section</p>
+  <p class="eyebrow">Project work — open any section</p>
 
-  <!-- ===== FINANCE ===== -->
-    <details class="acc" id="finance" open>
+  <details class="acc rv" id="finance" open>
     <summary>
       <span class="chev" aria-hidden="true">&#9654;</span>
       <span class="acc-title">Finance &amp; Strategy</span>
-      <span class="acc-count">11 projects</span>
+      <span class="acc-count">11</span>
       <span class="acc-blurb">Valuation, forensic accounting &amp; live client advisory</span>
     </summary>
     <div class="acc-body">
@@ -304,30 +122,37 @@
         <a class="card" href="https://github.com/adam-elharouchi/portfolio/tree/main/02-finance/technoglobal-forensic-accounting">
           <div class="card-top"><span class="card-title">TechnoGlobal Forensic Accounting</span><span class="tag">US GAAP</span></div>
           <p class="card-result">8 red flags, 3 fraudulent. Net income overstated <span class="n">$141M</span>; the restatement uncovered a hidden debt-covenant breach at <span class="n">1.04x</span> D/E.</p>
+          <span class="card-go" aria-hidden="true">→</span>
         </a>
         <a class="card" href="https://github.com/adam-elharouchi/portfolio/tree/main/02-finance/amazon-investment-proposal">
           <div class="card-top"><span class="card-title">Amazon (AMZN) Equity Research</span><span class="tag">DCF / FCFF</span></div>
           <p class="card-result">BUY, <span class="n">$292.99</span> target — <span class="n">+29.5%</span> upside, bear case <span class="n">$212.05</span> · <span class="n">33</span>-sheet model — Holt-Winters seasonal forecast, regressed beta, issue-level bond schedule.</p>
+          <span class="card-go" aria-hidden="true">→</span>
         </a>
         <a class="card" href="https://github.com/adam-elharouchi/portfolio/tree/main/02-finance/coca-cola-equity-analysis">
           <div class="card-top"><span class="card-title">Coca-Cola (KO) Equity Analysis</span><span class="tag">Comparables + DDM</span></div>
           <p class="card-result">Three methods, three answers. Fairly valued on earnings; the DDM outlier explained by its own sensitivity rather than banked.</p>
+          <span class="card-go" aria-hidden="true">→</span>
         </a>
         <a class="card" href="https://github.com/adam-elharouchi/portfolio/tree/main/02-finance/bigtech-quarterly-analysis">
           <div class="card-top"><span class="card-title">BigTech Quarterly Analysis</span><span class="tag">Three-Statement</span></div>
           <p class="card-result">Nine quarters of financials with subscription churn underneath them, and FY2024 projections — <span class="n">~1,400</span> values, <span class="n">~500</span> formulas.</p>
+          <span class="card-go" aria-hidden="true">→</span>
         </a>
         <a class="card" href="https://github.com/adam-elharouchi/portfolio/tree/main/02-finance/portfolio-risk-management">
           <div class="card-top"><span class="card-title">Portfolio Risk Management</span><span class="tag">Hedging</span></div>
           <p class="card-result">AAPL, SPGI and PLTR exposed to one geopolitical shock in opposite directions — covered calls at <span class="n">$260–270</span>, a <span class="n">10%</span> trailing stop, and Palantir as the funding source for rebalancing.</p>
+          <span class="card-go" aria-hidden="true">→</span>
         </a>
         <a class="card" href="https://github.com/adam-elharouchi/portfolio/tree/main/02-finance/walmart-sales-forecasting">
           <div class="card-top"><span class="card-title">Walmart Sales Forecasting</span><span class="tag">Time Series</span></div>
           <p class="card-result">Seven forecasting methods built side by side across <span class="n">12</span> sheets — moving average through Holt-Winters and ETS — feeding forecasted financial statements.</p>
+          <span class="card-go" aria-hidden="true">→</span>
         </a>
         <a class="card" href="https://github.com/adam-elharouchi/portfolio/tree/main/02-finance/best-buy-capital-budgeting">
           <div class="card-top"><span class="card-title">Best Buy Capital Budgeting</span><span class="tag">NPV / IRR</span></div>
           <p class="card-result">NPV, IRR, PI and discounted payback on a WACC-derived rate — four criteria because they disagree. Supplier concentration at <span class="n">57%</span> is the margin risk.</p>
+          <span class="card-go" aria-hidden="true">→</span>
         </a>
       </div>
       <p class="grp">Strategy &amp; Client Advisory</p>
@@ -335,18 +160,22 @@
         <a class="card" href="https://github.com/adam-elharouchi/portfolio/tree/main/04-strategic-consulting/korn-ferry-ai-measurement">
           <div class="card-top"><span class="card-title">Korn Ferry — Measuring AI Quality</span><span class="tag">Live Client</span><span class="tag">Strategy</span></div>
           <p class="card-result">The industry measures time saved; for a consulting firm quality is the product. A deliverable-scoring audit trail plus a knowledge flywheel — then productised as a client offering.</p>
+          <span class="card-go" aria-hidden="true">→</span>
         </a>
         <a class="card" href="https://github.com/adam-elharouchi/portfolio/tree/main/04-strategic-consulting/aeroshield-operations-capstone">
           <div class="card-top"><span class="card-title">AeroShield Operations Capstone</span><span class="tag">Live Demo</span><span class="tag">Operations</span></div>
           <p class="card-result">A working six-module operations platform delivered to the client — dashboard, scheduling, inventory, KPI tracking, lean analysis. Cycle-time analysis and bottleneck identification behind it.</p>
+          <span class="card-go" aria-hidden="true">→</span>
         </a>
         <a class="card" href="https://github.com/adam-elharouchi/portfolio/tree/main/04-strategic-consulting/brunk-industries-ops-scoring">
           <div class="card-top"><span class="card-title">Brunk Industries OPS Scoring</span><span class="tag">Internship</span><span class="tag">Metric Design</span></div>
           <p class="card-result">A composite part-level score weighting returns <span class="n">5000x</span> against scrap's <span class="n">1.5x</span> — validated against Brunk's own metric. Delivered to leadership during my Financial Analyst internship; approved.</p>
+          <span class="card-go" aria-hidden="true">→</span>
         </a>
         <a class="card" href="https://github.com/adam-elharouchi/portfolio/tree/main/04-strategic-consulting/layers-brand-strategy">
           <div class="card-top"><span class="card-title">Layers Brand Strategy</span><span class="tag">Live Client Challenge</span></div>
           <p class="card-result">People want to grow but don't know how to begin — so the job is making the first step concrete, not arguing the value.</p>
+          <span class="card-go" aria-hidden="true">→</span>
         </a>
       </div>
       <div class="acc-foot">
@@ -361,12 +190,11 @@
     </div>
   </details>
 
-  <!-- ===== BUSINESS ANALYTICS ===== -->
-  <details class="acc" id="analytics">
+  <details class="acc rv" id="analytics">
     <summary>
-      <span class="chev" aria-hidden="true">▶</span>
+      <span class="chev" aria-hidden="true">&#9654;</span>
       <span class="acc-title">Data &amp; Business Analytics</span>
-      <span class="acc-count">8 projects</span>
+      <span class="acc-count">8</span>
       <span class="acc-blurb">ML and SQL on pricing, fraud and valuation problems</span>
     </summary>
     <div class="acc-body">
@@ -374,34 +202,42 @@
         <a class="card" href="https://github.com/adam-elharouchi/portfolio/tree/main/03-business-analytics/football-player-valuation">
           <div class="card-top"><span class="card-title">Football Player Market Valuation</span><span class="tag">Regression</span></div>
           <p class="card-result">R² <span class="n">0.992</span>, MAE <span class="n">149k</span> — tuned Gradient Boosting. Flagged for likely target leakage.</p>
+          <span class="card-go" aria-hidden="true">→</span>
         </a>
         <a class="card" href="https://github.com/adam-elharouchi/portfolio/tree/main/03-business-analytics/credit-card-fraud-detection">
           <div class="card-top"><span class="card-title">Credit Card Fraud Detection</span><span class="tag">Imbalanced</span></div>
           <p class="card-result"><span class="n">87.8%</span> fraud recall via SMOTE on <span class="n">284,807</span> transactions, at <span class="n">6.4%</span> precision — framed as a cost trade-off.</p>
+          <span class="card-go" aria-hidden="true">→</span>
         </a>
         <a class="card" href="https://github.com/adam-elharouchi/portfolio/tree/main/03-business-analytics/sql-dreamhome-labs">
           <div class="card-top"><span class="card-title">DreamHome SQL Labs</span><span class="tag">SQL</span></div>
           <p class="card-result"><span class="n">137</span> queries across 4 labs — aggregation and <code>HAVING</code>, inner and outer joins across 5+ tables, set operations, correlated subqueries, DDL.</p>
+          <span class="card-go" aria-hidden="true">→</span>
         </a>
         <a class="card" href="https://github.com/adam-elharouchi/portfolio/tree/main/03-business-analytics/nyc-schools-eda">
           <div class="card-top"><span class="card-title">NYC School Demographics</span><span class="tag">EDA + Clustering</span></div>
           <p class="card-result">k=<span class="n">2</span>, silhouette <span class="n">0.254</span> across ~<span class="n">1,800</span> schools, after handling DOE privacy suppression.</p>
+          <span class="card-go" aria-hidden="true">→</span>
         </a>
         <a class="card" href="https://github.com/adam-elharouchi/portfolio/tree/main/03-business-analytics/breast-cancer-classification">
           <div class="card-top"><span class="card-title">Breast Cancer Diagnosis</span><span class="tag">Feature Selection</span></div>
           <p class="card-result"><span class="n">97.98%</span> with LASSO. KBest and LASSO independently agree on the same 2 features.</p>
+          <span class="card-go" aria-hidden="true">→</span>
         </a>
         <a class="card" href="https://github.com/adam-elharouchi/portfolio/tree/main/03-business-analytics/titanic-survival">
           <div class="card-top"><span class="card-title">Titanic Survival</span><span class="tag">Model Comparison</span></div>
           <p class="card-result"><span class="n">81.0%</span> accuracy. Scaling moves KNN and SVM; tree models don't budge.</p>
+          <span class="card-go" aria-hidden="true">→</span>
         </a>
         <a class="card" href="https://github.com/adam-elharouchi/portfolio/tree/main/03-business-analytics/airbnb-vienna-regression">
           <div class="card-top"><span class="card-title">Airbnb Vienna Pricing</span><span class="tag">SEMMA</span></div>
           <p class="card-result">R² <span class="n">0.13</span> on <span class="n">8,302</span> listings — a weak model, reported as such, with the entire-home premium at <span class="n">+€27</span>.</p>
+          <span class="card-go" aria-hidden="true">→</span>
         </a>
         <a class="card" href="https://github.com/adam-elharouchi/portfolio/tree/main/03-business-analytics/pca-digit-recognition">
           <div class="card-top"><span class="card-title">PCA on Handwritten Digits</span><span class="tag">Dimensionality</span></div>
           <p class="card-result">Component loadings reshaped back into pixel space to show what each PC physically represents.</p>
+          <span class="card-go" aria-hidden="true">→</span>
         </a>
       </div>
       <div class="acc-foot">
@@ -413,57 +249,47 @@
     </div>
   </details>
 
-  <!-- ============ PROFESSIONAL EXPERIENCE ============ -->
-  <section class="lead" id="experience">
+  <section class="lead rv" id="experience">
     <h2>Experience &amp; Leadership</h2>
     <p class="sub">Four roles across finance, analytics consulting and my own venture.</p>
     <div class="projects">
 
       <div class="card role">
         <div class="card-top">
-          <span class="card-title">Founder</span>
-          <span class="tag">AnalytIQ</span>
+          <span class="card-title">Founder</span><span class="tag">AnalytIQ</span>
           <span class="when">Dec 2025 – Present · Cambridge, MA</span>
         </div>
         <ul class="bullets">
           <li>Built and scaled an AI analytics learning platform to <b>41 registered users across
-              4 professors and 5 classes</b>, generating <b>83 exercises</b> from their own course
-              material.</li>
+              4 professors and 5 classes</b>, generating <b>83 exercises</b> from their own course material.</li>
           <li>Architected the full stack — Flask, Supabase/PostgreSQL, GenAI orchestration — and
               integrated <b>LTI 1.3</b> for LMS interoperability. Drove product from 0 to V2 across
-              dual professor and student portals.
-              <a href="#analytiq">See the full write-up ↑</a></li>
+              dual professor and student portals. <a href="#analytiq">See the full write-up ↑</a></li>
         </ul>
       </div>
 
       <div class="card role">
         <div class="card-top">
-          <span class="card-title">Business Intelligence &amp; Analyst Intern</span>
-          <span class="tag">Blue Green</span>
+          <span class="card-title">Business Intelligence &amp; Analyst Intern</span><span class="tag">Blue Green</span>
           <span class="when">Sep – Dec 2025 · Hybrid</span>
         </div>
         <p class="prev">Promoted from <b>Data Analyst &amp; Migration Intern</b> · Jun – Sep 2025</p>
         <ul class="bullets">
           <li>Project lead on a full-scale cloud data migration — <b>800+</b> workbooks, dashboards
               and datasets from legacy GCP Sigma to AWS Sigma in <b>2.5 months with zero errors</b>,
-              designing the migration plan, SQL replication logic and QA/reconciliation process in a
-              high-ambiguity environment.</li>
-          <li>Built <b>30+</b> Power BI and Sigma dashboards in 4 months while maintaining and
-              enriching a <b>50+</b> dashboard portfolio for enterprise clients
-              <b>Fiserv, Clover and Fidelity</b>.</li>
+              designing the migration plan, SQL replication logic and QA/reconciliation process.</li>
+          <li>Built <b>30+</b> Power BI and Sigma dashboards in 4 months while maintaining a
+              <b>50+</b> dashboard portfolio for enterprise clients <b>Fiserv, Clover and Fidelity</b>.</li>
           <li>Primary liaison across <b>8+</b> internal and client stakeholder teams — BI, data
               science, technical and Sigma vendor teams at Fiserv and Clover; marketing, website
               and analytics teams at Fidelity.</li>
-          <li>Delivered monthly cross-source reporting and partnered on go-to-market planning and
-              product packaging strategy.</li>
         </ul>
         <p class="note">Client work under NDA — described here, no files published.</p>
       </div>
 
       <div class="card role">
         <div class="card-top">
-          <span class="card-title">Finance Analyst Intern</span>
-          <span class="tag">Brunk Industries</span>
+          <span class="card-title">Finance Analyst Intern</span><span class="tag">Brunk Industries</span>
           <span class="when">Mar – Jun 2025 · Remote</span>
         </div>
         <ul class="bullets">
@@ -475,15 +301,13 @@
           <li>Benchmarked <b>10–15</b> manufacturing companies across agriculture, laser and
               mechanical parts, researching expansion into clean energy and insourcing.</li>
           <li>Designed a composite part-level operations score, delivered to leadership and
-              approved —
-              <a href="https://github.com/adam-elharouchi/portfolio/tree/main/04-strategic-consulting/brunk-industries-ops-scoring">see the write-up →</a></li>
+              approved — <a href="https://github.com/adam-elharouchi/portfolio/tree/main/04-strategic-consulting/brunk-industries-ops-scoring">see the write-up →</a></li>
         </ul>
       </div>
 
       <div class="card role">
         <div class="card-top">
-          <span class="card-title">Accounting &amp; Finance Intern</span>
-          <span class="tag">Wafa IMA Assistance</span>
+          <span class="card-title">Accounting &amp; Finance Intern</span><span class="tag">Wafa IMA Assistance</span>
           <span class="when">May – Jun 2024 · Casablanca, Morocco</span>
         </div>
         <ul class="bullets">
@@ -495,31 +319,32 @@
       </div>
 
     </div>
-    <p class="grp" style="margin-top:26px">Leadership</p>
+
+    <p class="grp" style="margin-top:28px">Leadership</p>
     <ul class="lead-list">
       <li><span class="role">Vice President &amp; Director of Events</span> <span class="org">· Boston Arab Society</span></li>
       <li><span class="role">President</span> <span class="org">· Hult Competition Hub <em>(former)</em></span></li>
       <li><span class="role">President</span> <span class="org">· Hult FC <em>(former)</em></span></li>
       <li><span class="role">Head of Volunteers</span> <span class="org">· HBS VCPE <em>(former)</em></span></li>
-      <li><span class="role">Raised $7.5K</span> <span class="org">· The Home for Little Wanderers, running the Boston Marathon</span></li>
+      <li><span class="role">Raised $7.5K</span> <span class="org">· The Home for Little Wanderers, Boston Marathon</span></li>
     </ul>
-    <p class="alsobuilt" style="margin-top:14px">
-      <b>Club finance:</b> the
-      <a href="https://github.com/adam-elharouchi/portfolio/tree/main/06-leadership/club-finance">budget workbooks</a>
-      behind HULT FC and the Boston Arab Society — estimated vs actual, per-event P&amp;L, and
+    <p class="alsobuilt" style="margin-top:16px">
+      <b>Club finance:</b> the <a href="https://github.com/adam-elharouchi/portfolio/tree/main/06-leadership/club-finance">budget workbooks</a>
+      behind HULT FC and the Boston Arab Society — estimated vs actual, per-event P&amp;L and
       bank reconciliation.
     </p>
-    </section>
+  </section>
 
 </div>
 </main>
 
 <footer id="contact">
   <div class="wrap">
-    <p class="f-title">Open to roles in financial analysis, business analytics, and consulting.</p>
+    <img class="f-logo" src="assets/aeh-logo.png" alt="">
+    <p class="f-title">Open to roles in financial analysis, business analytics and consulting.</p>
     <div class="cta">
       <a class="btn" href="resume/Adam-El-Harouchi-Resume-Finance.pdf"><span class="ico">↓</span> Finance Resume</a>
-      <a class="btn ghost" href="resume/Adam-El-Harouchi-Resume-Business-Analytics.pdf"><span class="ico">↓</span> Business Analytics Resume</a>
+      <a class="btn ghost" href="resume/Adam-El-Harouchi-Resume-Business-Analytics.pdf"><span class="ico">↓</span> Analytics Resume</a>
     </div>
     <div class="meta-links">
       <a href="mailto:adamelharouchi5@gmail.com">adamelharouchi5@gmail.com</a>
@@ -529,52 +354,6 @@
   </div>
 </footer>
 
-<script>
-(function(){
-  var root=document.documentElement;
-
-  // theme toggle, persisted per viewer
-  var KEY='aeh-theme', btn=document.getElementById('themeToggle');
-  try{ var s=localStorage.getItem(KEY); if(s){root.setAttribute('data-theme',s);} }catch(e){}
-  btn.addEventListener('click',function(){
-    var cur=root.getAttribute('data-theme');
-    if(!cur){ cur=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'; }
-    var next=cur==='dark'?'light':'dark';
-    root.setAttribute('data-theme',next);
-    try{ localStorage.setItem(KEY,next); }catch(e){}
-  });
-
-  // a nav link (or a shared #hash) must open the section it points at
-  function openTarget(id){
-    var el=document.getElementById(id);
-    if(el && el.tagName==='DETAILS' && !el.open){ el.open=true; }
-    return el;
-  }
-  document.querySelectorAll('.nav-links a[href^="#"]').forEach(function(a){
-    a.addEventListener('click',function(){ openTarget(a.getAttribute('href').slice(1)); });
-  });
-  if(location.hash){ var t=openTarget(location.hash.slice(1));
-    if(t){ setTimeout(function(){ t.scrollIntoView(); },0); } }
-
-  // highlight whichever section is in view
-  var links=[].slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
-  var map={};
-  links.forEach(function(a){
-    var el=document.getElementById(a.getAttribute('href').slice(1));
-    if(el) map[el.id]=a;
-  });
-  if('IntersectionObserver' in window){
-    var seen={};
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ seen[e.target.id]=e.isIntersecting?e.intersectionRatio:0; });
-      var best=null,bv=0;
-      Object.keys(seen).forEach(function(id){ if(seen[id]>bv){bv=seen[id];best=id;} });
-      links.forEach(function(a){ a.classList.remove('active'); });
-      if(best&&map[best]) map[best].classList.add('active');
-    },{rootMargin:'-60px 0px -55% 0px', threshold:[0,.2,.5,1]});
-    Object.keys(map).forEach(function(id){ io.observe(document.getElementById(id)); });
-  }
-})();
-</script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
