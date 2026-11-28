@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=0408a23f">
 </head>
 <body>
 
@@ -54,7 +54,7 @@
     </div>
 
     <div class="stats rv">
-      <div class="stat"><div class="v">19</div><div class="k">Projects</div></div>
+      <div class="stat"><div class="v">21</div><div class="k">Projects</div></div>
       <div class="stat"><div class="v">41</div><div class="k">AnalytIQ users</div></div>
       <div class="stat"><div class="v">$500K+</div><div class="k">Proposals approved</div></div>
       <div class="stat"><div class="v">800+</div><div class="k">Assets migrated</div></div>
@@ -96,7 +96,61 @@
         <div class="spec"><dt>Auth</dt><dd>JWT · OIDC SSO · LTI 1.3</dd></div>
         <div class="spec"><dt>Sandbox</dt><dd>subprocess · RLIMIT · import blocklists</dd></div>
       </dl>
+      <div class="appstrip">
+        <div class="apptext">
+          <p class="grp" style="margin-bottom:8px">Now also a native app</p>
+          <p style="margin:0">
+            iOS and Android in <b>Expo / React Native + TypeScript</b>. Photograph slides and
+            notes; get flashcards, practice questions and worked solutions, each
+            <strong>traced back to the page it came from</strong>. ~5,300 lines of TS, 12 test
+            files, typecheck + lint + test in CI.
+          </p>
+        </div>
+        <div class="appshots">
+          <img src="01-analytiq/screenshots/app-home.png" alt="AnalytIQ app home: 25 cards due" loading="lazy">
+          <img src="01-analytiq/screenshots/app-review.png" alt="AnalytIQ app review card traced to page 1" loading="lazy">
+        </div>
+      </div>
       <a class="btn" href="https://github.com/adam-elharouchi/portfolio/tree/main/01-analytiq">Read the full write-up →</a>
+    </div>
+  </article>
+
+  <article class="featured rv luxor">
+    <div class="body">
+      <span class="badge">Live client build</span>
+      <h2>Luxor Ops</h2>
+      <p class="live">
+        <a href="https://luxor-ops-sopv.onrender.com">luxor-ops-sopv.onrender.com</a>
+        · deployed, sign-in required
+      </p>
+      <p>
+        Luxor Cafe in Cambridge runs on three systems that don't talk: Clover for sales, Sling
+        for a schedule rebuilt by hand every week, and <strong>nothing at all</strong> for stock.
+        Luxor Ops connects them around one idea — <strong>every sale the cafe already records
+        should drive everything downstream</strong>: what to restock, who to schedule, and which
+        quiet hours need a promotion.
+      </p>
+      <p class="traction">
+        An <strong>OR-Tools CP-SAT</strong> solver builds the week against coverage, availability
+        and fairness. <strong>The solver decides the schedule; the AI only explains it</strong> —
+        a constraint solver is auditable and won't quietly break a rule to please a prompt.
+      </p>
+      <p>
+        Sales draw down ingredients through recipes, so usage is tracked without anyone recording
+        it — reorder points, and a variance view that makes spills and spoilage visible for the
+        first time. Stock is counted by barcode on a phone. Promotions come off the same data and
+        are <strong>held back when stock is low</strong>: it won't promote a Hazelnut Latte while
+        the syrup is short.
+      </p>
+      <dl class="specs">
+        <div class="spec"><dt>Stack</dt><dd>Flask · PostgreSQL/Supabase · Render</dd></div>
+        <div class="spec"><dt>Solver</dt><dd>OR-Tools CP-SAT</dd></div>
+        <div class="spec"><dt>AI</dt><dd>Claude API — summaries, promo drafts</dd></div>
+        <div class="spec"><dt>Python</dt><dd><span class="n">~9,300</span> lines · <span class="n">64</span> commits</dd></div>
+        <div class="spec"><dt>Data</dt><dd><span class="n">18</span> migrations · <span class="n">21</span> test files</dd></div>
+        <div class="spec"><dt>Scanning</dt><dd>zxing-cpp · XCTest on iPhone Sim</dd></div>
+      </dl>
+      <a class="btn ghost" href="https://github.com/adam-elharouchi/portfolio/tree/main/07-luxor-ops">Read the case study →</a>
     </div>
   </article>
   <p class="alsobuilt">
@@ -354,6 +408,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v=d134a45c" defer></script>
 </body>
 </html>

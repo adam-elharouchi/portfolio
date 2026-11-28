@@ -61,6 +61,34 @@ to the gradebook automatically.
 | **Role** | Sole developer and founder — product, architecture, implementation, deployment |
 
 
+
+**Also a native app** — iOS and Android in Expo / React Native + TypeScript. Photograph slides and
+notes; get flashcards, practice questions and worked solutions, each traced back to the page it
+came from. ~5,300 lines of TS across 83 files, 12 test files, typecheck + lint + test in CI.
+[Details →](01-analytiq/#the-native-app)
+
+
+### Luxor Ops
+
+> **An independent cafe run off its own sales data.**
+>
+> 🔗 [luxor-ops-sopv.onrender.com](https://luxor-ops-sopv.onrender.com) *(deployed, sign-in required)* · **[Case study →](07-luxor-ops/)**
+
+Luxor Cafe in Cambridge runs on three systems that don't talk: Clover for sales, Sling for a
+schedule rebuilt by hand every week, and nothing at all for stock. Luxor Ops connects them around
+one idea — **every sale the cafe already records should drive everything downstream**.
+
+An **OR-Tools CP-SAT** solver builds the week against coverage, availability and fairness. The
+solver decides the schedule; the Claude API only explains it — a constraint solver is auditable
+and won't quietly break a rule to please a prompt. Sales draw down ingredients through recipes,
+so usage is tracked without anyone recording it, and promotions are held back when stock is low.
+
+| | |
+|---|---|
+| **Stack** | Flask · PostgreSQL (Supabase) · OR-Tools CP-SAT · Claude API · HTMX + Tailwind · Render |
+| **Scale** | ~9,300 lines of Python · 64 commits · 34 templates · 18 migrations · 21 test files |
+| **Scanning** | zxing-cpp barcode reader, with XCTest UI tests on the iPhone Simulator |
+
 ### Also built
 
 

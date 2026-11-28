@@ -67,6 +67,39 @@ output-based score (0–100): 80 correctness · 20 code quality
 grade passback to the LMS gradebook
 ```
 
+
+## The native app
+
+An iOS and Android app, built in **Expo / React Native + TypeScript**, now in
+active development alongside the web platform.
+
+Students photograph slides and notes; the app turns them into flashcards,
+practice questions and worked solutions — **each one traced back to the page it
+came from**, shown as the `p.1` marker on every card. That provenance is the
+point: a student who disagrees with a card can go straight to the source rather
+than trusting the generator.
+
+| | |
+|---|---|
+| Stack | Expo SDK 58 · React Native · TypeScript · Expo Router |
+| Code | ~5,300 lines of TS/TSX across 83 files |
+| Tests | 12 test files, with typecheck + lint + test in CI |
+| Server | The existing Flask API — the two meet only at `/api/v1`, and a contract test guards that seam from the server side |
+
+**Shipped:** the app shell and sign-in, Home, Review with offline support,
+Scan, "ask about this card", and maths rendered as maths in both cards and
+answers. **Next:** the Solve and Decks tabs.
+
+<p>
+  <img src="screenshots/app-home.png" alt="AnalytIQ app home screen: 25 cards due, start review, recent scans" width="300">
+  <img src="screenshots/app-review.png" alt="AnalytIQ app review screen: a flashcard traced back to page 1" width="300">
+</p>
+
+Keeping the app and API in separate repositories with a single versioned
+boundary means the mobile client can ship on its own cadence without the server
+team guessing what it depends on — the contract test fails on the server if the
+seam moves.
+
 ## Architecture
 
 | Layer | Choice | Why |
