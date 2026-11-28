@@ -70,48 +70,52 @@ in today's fast-paced world · any sentence that would sit unchanged on someone 
 
 ## 3. Visual system
 
-### Colour — graphite and signal amber
+### Colour — one light theme, four domains
 
-The old palette was the default teal every AI-adjacent site uses. Amber is the reasoned choice:
-it is the colour of **financial terminals and instrument panels** — precision and finance in one
-hue — and it is rare enough in developer portfolios to be recognisable. Graphite carries the
-weight of the ÆH mark without going pure black.
+**Light only.** No dark mode and no toggle: one surface to design against, and the ÆH mark —
+which is near-black — sits on it without inversion.
 
-| Token | Dark | Light | Use |
+Five colours, each with a job. Nothing is decorative.
+
+| Colour | Hex | Text shade | Carries |
 |---|---|---|---|
-| `--bg` | `#0A0B0D` | `#FAFAF8` | Page |
-| `--surface` | `#14171B` | `#FFFFFF` | Cards |
-| `--border` | `#242931` | `#E3E3DE` | Hairlines |
-| `--text` | `#ECEEF1` | `#14161A` | Body |
-| `--text-muted` | `#9BA3AE` | `#585F6A` | Secondary |
-| `--brand` | `#F5A524` | `#F5A524` | Fills, rules, marks |
-| `--brand-strong` | `#F7B44A` | `#8A5A05` | Brand-coloured **text** |
+| **Amber** | `#F5A524` | `#8A5A05` | The brand. Hero, Ventures, primary CTA |
+| **Green** | `#16A34A` | `#136B34` | Finance & Strategy |
+| **Blue** | `#2563EB` | `#1B5FA0` | Data & Analytics |
+| **Ink** | `#14161A` | `#2A2F37` | Experience, headings, the mark |
+| **Grey** | `#585F6A` / `#656D7A` | — | Everything structural |
 
-**Contrast, measured against the background actually used**
+Amber reads as financial terminals and instrument panels — finance and precision in one hue —
+and is rare enough in developer portfolios to be recognisable. Green and blue then split the two
+bodies of work a reader is choosing between, and ink anchors the record of what he has actually
+done.
 
-| Pair | Ratio | Needs | |
-|---|---|---|---|
-| `--text` on `--bg` (dark) | 15.6:1 | 4.5 | ✅ |
-| `--text-muted` on `--bg` (dark) | 7.7:1 | 4.5 | ✅ |
-| `--text-faint` on `--bg` (dark) | 5.7:1 | 4.5 | ✅ |
-| `--text-faint` on `--surface-2` (dark, worst case) | 4.9:1 | 4.5 | ✅ |
-| `--brand-strong` on `--brand-soft` over surface (tags) | 8.2:1 | 4.5 | ✅ |
-| `--on-brand` on `--brand` fill (buttons) | 8.6:1 | 4.5 | ✅ |
-| `--text` on `--bg` (light) | 17.3:1 | 4.5 | ✅ |
-| `--text-muted` on `--bg` (light) | 6.2:1 | 4.5 | ✅ |
-| `--text-faint` on `--surface-2` (light, worst case) | 4.7:1 | 4.5 | ✅ |
-| `--brand-strong` on `--bg` (light) | 5.7:1 | 4.5 | ✅ |
+**Colour never carries meaning alone.** Every section is labelled in words, and a key at the top
+of the project area states the mapping outright.
 
-Measured, not estimated. `--text-faint` was first set to `#6B7482`, which measured 3.6–4.2:1
-and failed on every surface; it is now `#828B99` in dark and `#656D7A` in light. Worst case is
-always the lightest dark surface (`--surface-2`) and the darkest light surface.
+Neutrals hold roughly 80% of the screen; the four accents share the remaining 20% and never
+appear in the same block.
 
-`--brand` at `#F5A524` is **1.9:1 on white** and is therefore never used as text in light mode —
-`--brand-strong` resolves to a dark brass there. Brand colour covers roughly 8% of the screen.
+**Measured contrast** — 28 text pairs checked in place, across every section and state.
+Lowest is **4.7:1**, against a 4.5:1 requirement. Nothing fails.
 
-**Semantics stay distinct from the brand.** Warning is `#D97757`, a clearly separate red-orange,
-so an amber rule never reads as an alert. The portfolio uses no warning states; the tokens exist
-for completeness.
+| Pair | Ratio |
+|---|---|
+| `--text` on `--bg` | 17.3:1 |
+| `--text-muted` on `--bg` | 6.2:1 |
+| `--text-faint` on `--surface-2` (worst neutral) | 4.7:1 |
+| green text on its own tint | 5.7:1 |
+| blue text on its own tint | 5.5:1 |
+| amber text on its own tint | 5.4:1 |
+| ink text on its own tint | 10.3:1 |
+| `--on-brand` on an amber fill | 8.6:1 |
+
+Measured, not estimated. An earlier draft set `--text-faint` to `#6B7482`, which measured
+3.6–4.2:1 and failed on every surface; it is now `#656D7A`. Raw amber `#F5A524` is 1.9:1 on
+white and is therefore **never** used as text — only as a fill or a rule.
+
+Semantics stay out of the domain set: warning is `#9A4A24`, a red-brown that cannot be confused
+with the amber rule.
 
 ### Type
 
@@ -137,11 +141,13 @@ every reveal has a hard fallback to visible.
 
 ## 4. The signature element
 
-**The amber rule.** A 2px amber line that marks whatever matters, and appears nowhere else:
+**The rule.** A 2px line that marks whatever matters, and appears nowhere else. It takes the
+colour of the domain it sits in — amber in the hero and Ventures, green in Finance, blue in
+Analytics, ink in Experience — so the signature also tells you where you are:
 
-- under the hero headline's key phrase
+- under the hero headline's key phrase (amber)
 - as the left edge of a card on hover
-- beneath the active nav item
+- beneath the active nav item (takes the colour of the section in view)
 - as the top edge of the stat strip
 - before every section eyebrow
 
@@ -154,6 +160,7 @@ One detail, repeated in five places. Remove the logo and the rule still identifi
 | | |
 |---|---|
 | Favicon / app icon | ÆH monogram, `assets/favicon.png`, legible at 16px |
+| Portrait | `assets/adam.jpg`, head and shoulders, toned back so the studio backdrop sits with the palette |
 | Social preview | 1200×630, mark on graphite with the tagline |
 | Resume PDFs | Same two-family pairing; already carry the portfolio URL |
 | LinkedIn / GitHub | Same headline wording as the hero, so the story matches |

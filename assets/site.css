@@ -2,16 +2,27 @@
    Graphite + signal amber. See BRAND.md for the reasoning and contrast table.
    No raw colour, size, radius or duration appears below this block.           */
 :root{
-  /* colour — dark is the default */
-  --bg:#0A0B0D; --bg-2:#0E1013; --surface:#14171B; --surface-2:#1A1E23;
-  --border:#242931; --border-2:#333A44;
-  --text:#ECEEF1; --text-muted:#9BA3AE; --text-faint:#828B99;
-  --brand:#F5A524;          /* fills, rules, marks */
-  --brand-strong:#F7B44A;   /* brand-coloured TEXT — the text-safe shade */
-  --brand-soft:rgba(245,165,36,.11);
-  --brand-line:rgba(245,165,36,.32);
-  --on-brand:#231702;       /* label on a brand fill — 9.1:1 */
-  --success:#3DD68C; --warning:#D97757; --danger:#E5484D; --info:#5B9DD9;
+  /* colour — light only. See BRAND.md for the reasoning and measured contrast. */
+  --bg:#FAFAF8; --bg-2:#F3F3F0; --surface:#FFFFFF; --surface-2:#F3F3F0;
+  --border:#E3E3DE; --border-2:#CFD0CA;
+  --text:#14161A; --text-muted:#585F6A; --text-faint:#656D7A;
+  --brand:#F5A524;          /* fills, rules, marks — never text */
+  --brand-strong:#8A5A05;   /* brand-coloured TEXT — amber is 1.9:1 on white */
+  --brand-soft:rgba(245,165,36,.14);
+  --brand-line:rgba(138,90,5,.28);
+  --on-brand:#231702;       /* label on a brand fill — 8.6:1 */
+  --success:#136B34; --warning:#9A4A24; --danger:#B42318; --info:#1B5FA0;
+
+  /* Domain palette. One colour per area, each with a fill, a text-safe shade
+     and a soft tint. The signature rule takes whichever is in scope, so its
+     colour tells you where you are on the page.                              */
+  --amber:#F5A524; --amber-ink:#8A5A05; --amber-soft:rgba(245,165,36,.14);
+  --green:#16A34A; --green-ink:#136B34; --green-soft:rgba(22,163,74,.13);
+  --blue:#2563EB;  --blue-ink:#1B5FA0;  --blue-soft:rgba(37,99,235,.11);
+  --ink:#14161A;   --ink-ink:#2A2F37;   --ink-soft:rgba(20,22,26,.07);
+
+  /* default scope = the brand amber; sections override these three */
+  --accent:var(--amber); --accent-ink:var(--amber-ink); --accent-soft:var(--amber-soft);
 
   /* type — 2 families, 1.25 scale */
   --font-display:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
@@ -25,24 +36,12 @@
   --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
   --space-6:24px; --space-8:32px; --space-12:48px; --space-16:64px; --space-24:96px;
   --radius-sm:3px; --radius-md:6px; --radius-lg:10px;
-  --shadow-1:0 1px 2px rgba(0,0,0,.4);
-  --shadow-2:0 10px 30px -12px rgba(0,0,0,.65);
+  --shadow-1:0 1px 2px rgba(20,22,26,.07);
+  --shadow-2:0 12px 28px -14px rgba(20,22,26,.26);
   --ease:cubic-bezier(.2,.8,.2,1); --dur-fast:180ms; --dur-base:300ms;
   --rule:2px;               /* the signature amber rule */
   --nav-h:62px; --maxw:1060px; --measure:68ch;
 }
-:root[data-theme="light"]{
-  --bg:#FAFAF8; --bg-2:#F3F3F0; --surface:#FFFFFF; --surface-2:#F3F3F0;
-  --border:#E3E3DE; --border-2:#CFD0CA;
-  --text:#14161A; --text-muted:#585F6A; --text-faint:#656D7A;
-  --brand:#F5A524; --brand-strong:#8A5A05;   /* amber fails as text on white */
-  --brand-soft:rgba(245,165,36,.14); --brand-line:rgba(138,90,5,.3);
-  --on-brand:#231702;
-  --shadow-1:0 1px 2px rgba(20,22,26,.07);
-  --shadow-2:0 10px 30px -12px rgba(20,22,26,.18);
-}
-
-/* ═══════════════════ BASE ═══════════════════ */
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;
   scroll-padding-top:calc(var(--nav-h) + var(--space-4))}
@@ -52,16 +51,16 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body
 body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   background-image:linear-gradient(var(--border) 1px,transparent 1px),
                    linear-gradient(90deg,var(--border) 1px,transparent 1px);
-  background-size:72px 72px;opacity:.45;
+  background-size:72px 72px;opacity:.85;
   -webkit-mask-image:radial-gradient(ellipse 80% 50% at 50% 0%,#000 8%,transparent 70%);
           mask-image:radial-gradient(ellipse 80% 50% at 50% 0%,#000 8%,transparent 70%)}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--space-6);position:relative;z-index:1}
-a{color:var(--brand-strong);text-decoration:none}
+a{color:var(--accent-ink);text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:3px}
-:focus-visible{outline:var(--rule) solid var(--brand);outline-offset:3px;border-radius:var(--radius-sm)}
+:focus-visible{outline:var(--rule) solid var(--accent);outline-offset:3px;border-radius:var(--radius-sm)}
 .skip{position:absolute;left:-9999px}
 .skip:focus{left:var(--space-3);top:var(--space-3);z-index:100;background:var(--surface);
-  padding:var(--space-2) var(--space-4);border:1px solid var(--brand);border-radius:var(--radius-md)}
+  padding:var(--space-2) var(--space-4);border:1px solid var(--accent);border-radius:var(--radius-md)}
 
 /* ═══════════════════ NAV ═══════════════════ */
 .nav{position:sticky;top:0;z-index:50;height:var(--nav-h);
@@ -73,8 +72,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .brand{display:flex;align-items:center;gap:var(--space-3);text-decoration:none;
   color:var(--text);flex:none}
 .brand:hover{text-decoration:none}
-.brand img{height:19px;width:auto;display:block;filter:invert(1) brightness(1.75)}
-:root[data-theme="light"] .brand img{filter:none}
+.brand img{height:19px;width:auto;display:block}
 .brand .bn{font-weight:650;letter-spacing:-.01em;font-size:var(--text-sm);white-space:nowrap}
 @media (max-width:720px){.brand .bn{display:none}}
 .nav-links{display:flex;gap:var(--space-1);margin-left:auto;align-items:center;
@@ -86,16 +84,11 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .nav-links a:hover{color:var(--text);text-decoration:none}
 /* signature: the amber rule marks the active section */
 .nav-links a::after{content:"";position:absolute;left:var(--space-3);right:var(--space-3);
-  bottom:2px;height:var(--rule);background:var(--brand);transform:scaleX(0);
+  bottom:2px;height:var(--rule);background:var(--accent);transform:scaleX(0);
   transform-origin:left;transition:transform var(--dur-fast) var(--ease)}
 .nav-links a.active{color:var(--text)}
 .nav-links a.active::after{transform:scaleX(1)}
 @media (prefers-reduced-motion:reduce){.nav-links a::after{transition:none}}
-.theme-btn{flex:none;width:34px;height:34px;border-radius:var(--radius-md);
-  border:1px solid var(--border);background:var(--surface);color:var(--text-muted);
-  cursor:pointer;font-size:13px;display:grid;place-items:center;margin-left:var(--space-2);
-  transition:border-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease)}
-.theme-btn:hover{border-color:var(--brand);color:var(--brand-strong)}
 @media (max-width:720px){.nav-links{margin-left:0;
   -webkit-mask-image:linear-gradient(to right,#000 88%,transparent);
           mask-image:linear-gradient(to right,#000 88%,transparent)}}
@@ -104,33 +97,31 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 header{padding:var(--space-24) 0 var(--space-12)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-16);align-items:start}
 @media (max-width:860px){.hero{grid-template-columns:1fr;gap:var(--space-8)}}
-.hero-logo{height:58px;width:auto;display:block;margin:0 0 var(--space-6);
-  filter:invert(1) brightness(1.8)}
-:root[data-theme="light"] .hero-logo{filter:none}
+.hero-logo{height:58px;width:auto;display:block;margin:0 0 var(--space-6)}
 @media (max-width:560px){.hero-logo{height:42px}}
 .status{display:inline-flex;align-items:center;gap:var(--space-2);margin-bottom:var(--space-4);
   padding:var(--space-1) var(--space-3);border:1px solid var(--border-2);
   border-radius:var(--radius-sm);background:var(--surface);font-family:var(--font-mono);
   font-size:var(--text-xs);letter-spacing:.03em;color:var(--text-muted)}
-.dot{width:6px;height:6px;border-radius:50%;background:var(--brand);
-  box-shadow:0 0 0 3px var(--brand-soft)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 0 3px var(--accent-soft)}
 h1{margin:0 0 var(--space-4);font-family:var(--font-display);text-wrap:balance;
   font-size:clamp(2.1rem,5vw,var(--text-4xl));line-height:1.06;
   letter-spacing:-.034em;font-weight:700}
 /* signature: the amber rule under the phrase that matters */
 .mark{position:relative;white-space:nowrap}
 .mark::after{content:"";position:absolute;left:0;right:0;bottom:-.06em;
-  height:var(--rule);background:var(--brand)}
+  height:var(--rule);background:var(--accent)}
 .pitch{margin:0 0 var(--space-8);color:var(--text-muted);max-width:var(--measure);
   font-size:var(--text-base)}
 .cta{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center;margin-bottom:var(--space-6)}
 .btn{display:inline-flex;align-items:center;gap:var(--space-2);min-height:44px;
-  padding:var(--space-3) var(--space-6);border-radius:var(--radius-md);background:var(--brand);
-  color:var(--on-brand);font-weight:650;font-size:var(--text-sm);border:1px solid var(--brand);
+  padding:var(--space-3) var(--space-6);border-radius:var(--radius-md);background:var(--accent);
+  color:var(--on-brand);font-weight:650;font-size:var(--text-sm);border:1px solid var(--accent);
   transition:transform var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease)}
 .btn:hover{text-decoration:none;transform:translateY(-1px);box-shadow:var(--shadow-2)}
 .btn.ghost{background:transparent;color:var(--text);border-color:var(--border-2)}
-.btn.ghost:hover{border-color:var(--brand);color:var(--brand-strong);box-shadow:none}
+.btn.ghost:hover{border-color:var(--accent-ink);color:var(--accent-ink);box-shadow:none}
 .btn .ico{font-family:var(--font-mono);opacity:.75}
 @media (prefers-reduced-motion:reduce){.btn:hover{transform:none}}
 .meta-links{display:flex;flex-wrap:wrap;gap:var(--space-2)}
@@ -138,7 +129,7 @@ h1{margin:0 0 var(--space-4);font-family:var(--font-display);text-wrap:balance;
   min-height:32px;display:inline-flex;align-items:center;padding:0 var(--space-3);
   border:1px solid var(--border);border-radius:var(--radius-sm);
   transition:color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)}
-.meta-links a:hover{color:var(--brand-strong);border-color:var(--brand-line);text-decoration:none}
+.meta-links a:hover{color:var(--accent-ink);border-color:color-mix(in srgb, var(--accent) 42%, transparent);text-decoration:none}
 
 /* portrait */
 .portrait{flex:none;width:232px}
@@ -150,7 +141,7 @@ h1{margin:0 0 var(--space-4);font-family:var(--font-display);text-wrap:balance;
 
 /* stat strip — the rule runs across its top edge */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);
-  border:1px solid var(--border);border-top:var(--rule) solid var(--brand);
+  border:1px solid var(--border);border-top:var(--rule) solid var(--accent);
   border-radius:0 0 var(--radius-lg) var(--radius-lg);overflow:hidden;margin:var(--space-12) 0 0}
 @media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
 .stat{background:var(--bg-2);padding:var(--space-4) var(--space-4)}
@@ -164,7 +155,7 @@ main{padding:var(--space-12) 0 var(--space-2)}
 .eyebrow{font-family:var(--font-mono);font-size:var(--text-xs);text-transform:uppercase;
   letter-spacing:.14em;color:var(--text-faint);margin:0 0 var(--space-4);
   display:flex;align-items:center;gap:var(--space-3)}
-.eyebrow::before{content:"";width:22px;height:var(--rule);background:var(--brand);flex:none}
+.eyebrow::before{content:"";width:22px;height:var(--rule);background:var(--accent);flex:none}
 .eyebrow::after{content:"";flex:1;height:1px;background:var(--border)}
 
 /* ═══════════════════ FEATURED ═══════════════════ */
@@ -176,9 +167,9 @@ main{padding:var(--space-12) 0 var(--space-2)}
 .featured .shot:hover img{transform:scale(1.012)}
 .featured .body{padding:clamp(22px,4vw,34px)}
 .badge{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-1) var(--space-3);
-  border-radius:var(--radius-sm);background:var(--brand-soft);color:var(--brand-strong);
+  border-radius:var(--radius-sm);background:var(--accent-soft);color:var(--accent-ink);
   font-family:var(--font-mono);font-size:var(--text-xs);font-weight:600;text-transform:uppercase;
-  letter-spacing:.08em;margin-bottom:var(--space-4);border:1px solid var(--brand-line)}
+  letter-spacing:.08em;margin-bottom:var(--space-4);border:1px solid color-mix(in srgb, var(--accent) 42%, transparent)}
 .featured h2{margin:0 0 var(--space-1);font-family:var(--font-display);
   font-size:clamp(1.6rem,4vw,var(--text-2xl));letter-spacing:-.03em;font-weight:700}
 .featured .live{margin:0 0 var(--space-4);font-family:var(--font-mono);
@@ -187,7 +178,7 @@ main{padding:var(--space-12) 0 var(--space-2)}
 .featured p strong{color:var(--text);font-weight:650}
 /* signature: the rule marks the one claim that matters most */
 .traction{margin:0 0 var(--space-6);padding:var(--space-3) var(--space-4);
-  border-left:var(--rule) solid var(--brand);background:var(--brand-soft);
+  border-left:var(--rule) solid var(--brand);background:var(--accent-soft);
   border-radius:0 var(--radius-md) var(--radius-md) 0;font-size:var(--text-sm);
   color:var(--text-muted);max-width:var(--measure)}
 .traction strong{color:var(--text)}
@@ -228,10 +219,10 @@ main{padding:var(--space-12) 0 var(--space-2)}
 .acc summary::-webkit-details-marker{display:none}
 .acc summary:hover{background:var(--surface-2)}
 .acc[open] summary{border-bottom:1px solid var(--border)}
-.chev{flex:none;width:24px;height:24px;display:grid;place-items:center;color:var(--brand-strong);
+.chev{flex:none;width:24px;height:24px;display:grid;place-items:center;color:var(--accent-ink);
   font-size:.66rem;transition:transform var(--dur-fast) var(--ease);
   border:1px solid var(--border-2);border-radius:var(--radius-sm);background:var(--bg-2)}
-.acc[open] .chev{transform:rotate(90deg);border-color:var(--brand-line)}
+.acc[open] .chev{transform:rotate(90deg);border-color:color-mix(in srgb, var(--accent) 42%, transparent)}
 @media (prefers-reduced-motion:reduce){.chev{transition:none}}
 .acc-title{font-family:var(--font-display);font-size:var(--text-lg);font-weight:650;
   letter-spacing:-.02em}
@@ -254,12 +245,12 @@ main{padding:var(--space-12) 0 var(--space-2)}
              background var(--dur-fast) var(--ease)}
 /* signature: the rule becomes the card's left edge on hover */
 .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--rule);
-  background:var(--brand);transform:scaleY(0);transform-origin:top;
+  background:var(--accent);transform:scaleY(0);transform-origin:top;
   transition:transform calc(var(--dur-fast) + 40ms) var(--ease)}
 .card:hover{border-color:var(--border-2);background:var(--surface-2);
   transform:translateY(-2px);text-decoration:none}
 .card:hover::before{transform:scaleY(1)}
-.card-go{position:absolute;right:var(--space-4);top:var(--space-4);color:var(--brand-strong);
+.card-go{position:absolute;right:var(--space-4);top:var(--space-4);color:var(--accent-ink);
   font-family:var(--font-mono);opacity:0;transform:translateX(-4px);
   transition:opacity var(--dur-fast) var(--ease),transform var(--dur-fast) var(--ease)}
 .card:hover .card-go{opacity:1;transform:translateX(0)}
@@ -270,9 +261,9 @@ main{padding:var(--space-12) 0 var(--space-2)}
   margin-bottom:var(--space-1);padding-right:var(--space-6)}
 .card-title{font-weight:650;font-size:var(--text-base);letter-spacing:-.012em}
 .tag{font-family:var(--font-mono);font-size:var(--text-xs);font-weight:600;
-  text-transform:uppercase;letter-spacing:.06em;color:var(--brand-strong);
-  background:var(--brand-soft);padding:1px var(--space-2);border-radius:var(--radius-sm);
-  white-space:nowrap;border:1px solid var(--brand-line)}
+  text-transform:uppercase;letter-spacing:.06em;color:var(--accent-ink);
+  background:var(--accent-soft);padding:1px var(--space-2);border-radius:var(--radius-sm);
+  white-space:nowrap;border:1px solid color-mix(in srgb, var(--accent) 42%, transparent)}
 .card-result{margin:0;font-size:var(--text-sm);color:var(--text-muted);line-height:1.55}
 .card-result .n{font-family:var(--font-mono);color:var(--text);font-weight:650}
 .acc-foot{display:flex;flex-wrap:wrap;gap:var(--space-3) var(--space-6);align-items:baseline;
@@ -296,7 +287,7 @@ main{padding:var(--space-12) 0 var(--space-2)}
 .bullets{margin:var(--space-3) 0 0;padding-left:var(--space-4);color:var(--text-muted);
   font-size:var(--text-sm);line-height:1.62}
 .bullets li{margin-bottom:var(--space-1)}
-.bullets li::marker{color:var(--brand)}
+.bullets li::marker{color:var(--accent)}
 .bullets b{color:var(--text);font-weight:650}
 .card.role .note{margin:var(--space-3) 0 0;font-size:var(--text-xs);color:var(--text-faint);
   font-style:italic}
@@ -312,9 +303,7 @@ main{padding:var(--space-12) 0 var(--space-2)}
 /* ═══════════════════ FOOTER ═══════════════════ */
 footer{padding:var(--space-16) 0 var(--space-24);margin-top:var(--space-16);
   border-top:1px solid var(--border);text-align:center}
-footer .f-logo{height:32px;width:auto;margin:0 auto var(--space-6);display:block;opacity:.5;
-  filter:invert(1) brightness(1.75)}
-:root[data-theme="light"] footer .f-logo{filter:none}
+footer .f-logo{height:32px;width:auto;margin:0 auto var(--space-6);display:block;opacity:.42}
 footer .f-title{margin:0 0 var(--space-6);font-family:var(--font-display);
   font-size:var(--text-lg);font-weight:650;letter-spacing:-.02em}
 footer .cta{justify-content:center}
@@ -329,3 +318,19 @@ footer .meta-links{justify-content:center;margin-top:var(--space-4)}
 
 @media (max-width:560px){header{padding:var(--space-12) 0 var(--space-8)}
   main{padding:var(--space-8) 0 var(--space-2)}}
+
+/* ═══════════════ DOMAIN SCOPES ═══════════════
+   Each area owns a colour. The rule, tags, chevron, card edge and links inside
+   it inherit that scope, so colour reinforces place — never carries meaning on
+   its own, since every section is also labelled in words.                    */
+#finance{--accent:var(--green); --accent-ink:var(--green-ink); --accent-soft:var(--green-soft)}
+#analytics{--accent:var(--blue);  --accent-ink:var(--blue-ink);  --accent-soft:var(--blue-soft)}
+#experience{--accent:var(--ink);  --accent-ink:var(--ink-ink);   --accent-soft:var(--ink-soft)}
+
+/* a small colour key so the system is legible rather than decorative */
+.key{display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:center;margin:0 0 var(--space-6);
+  font-family:var(--font-mono);font-size:var(--text-xs);color:var(--text-faint)}
+.key span{display:inline-flex;align-items:center;gap:var(--space-2)}
+.key i{width:14px;height:var(--rule);display:block;border-radius:1px}
+.key .k-amber{background:var(--amber)} .key .k-green{background:var(--green)}
+.key .k-blue{background:var(--blue)}   .key .k-ink{background:var(--ink)}

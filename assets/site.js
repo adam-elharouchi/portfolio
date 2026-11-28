@@ -1,21 +1,7 @@
 (function () {
   var root = document.documentElement;
 
-  /* ---- theme: dark by default, remembered per viewer ---- */
-  var KEY = 'aeh-theme';
-  try {
-    var saved = localStorage.getItem(KEY);
-    if (saved) root.setAttribute('data-theme', saved);
-    else if (window.matchMedia('(prefers-color-scheme: light)').matches)
-      root.setAttribute('data-theme', 'light');
-  } catch (e) {}
-
-  var btn = document.getElementById('themeToggle');
-  if (btn) btn.addEventListener('click', function () {
-    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem(KEY, next); } catch (e) {}
-  });
+  /* light-only: no theme switching */
 
   /* ---- a nav click (or a shared #hash) opens the panel it points at ---- */
   function openTarget(id) {
