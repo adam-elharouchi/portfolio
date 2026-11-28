@@ -39,7 +39,7 @@ limitations.
 > **An AI-powered analytics learning platform that generates coursework from a professor's own
 > material and grades student code by executing it.**
 >
-> 🔗 **[myanalytiq.com](https://myanalytiq.com)** · [Source](https://github.com/adam-elharouchi/AnalytIQ) · **[Full write-up →](01-analytiq/)**
+> 🔗 **[myanalytiq.com](https://myanalytiq.com)** · **[Full write-up →](01-analytiq/)**
 
 [![AnalytIQ landing page](01-analytiq/screenshots/01-landing-hero.jpg)](01-analytiq/)
 

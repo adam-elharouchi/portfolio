@@ -3,7 +3,7 @@
 **An AI-powered analytics learning platform that generates coursework from a professor's own
 material and grades student code by running it.**
 
-🔗 **Live:** [myanalytiq.com](https://myanalytiq.com) · **Source:** [github.com/adam-elharouchi/AnalytIQ](https://github.com/adam-elharouchi/AnalytIQ)
+🔗 **Live:** [myanalytiq.com](https://myanalytiq.com) *(source is private)*
 
 ---
 
@@ -84,7 +84,7 @@ than trusting the generator.
 | Stack | Expo SDK 58 · React Native · TypeScript · Expo Router |
 | Code | ~5,300 lines of TS/TSX across 83 files |
 | Tests | 12 test files, with typecheck + lint + test in CI |
-| Server | The existing Flask API — the two meet only at `/api/v1`, and a contract test guards that seam from the server side |
+| Server | The existing Flask API (private) — the two meet only at `/api/v1`, and a contract test guards that seam from the server side |
 
 **Shipped:** the app shell and sign-in, Home, Review with offline support,
 Scan, "ask about this card", and maths rendered as maths in both cards and
