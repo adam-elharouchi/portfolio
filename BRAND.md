@@ -34,18 +34,23 @@ that download feel justified.
 **Personality sliders**
 
 ```
-Classic    ──────────●─  Modern
+Classic    ─────●──────  Modern
 Serious    ─●──────────  Playful
 Premium    ──●─────────  Accessible
-Minimal    ─●──────────  Expressive
-Warm       ─────────●──  Technical
+Minimal    ──────●─────  Expressive
+Warm       ──────●─────  Technical
 ```
+
+Classic and modern sit together on purpose: the page is built as a working paper — numbered
+schedules, a figure column, numbered footnotes — set in a contemporary serif. The form is old
+and the execution is not.
 
 ---
 
 ## 2. Verbal identity
 
 **Tagline** — *Analysis that ships.*
+**Headline** — *The analysis, and the thing that runs it.*
 
 **Voice rules**
 
@@ -70,88 +75,107 @@ in today's fast-paced world · any sentence that would sit unchanged on someone 
 
 ## 3. Visual system
 
-### Colour — one light theme, four domains
+### The form: a working paper, set editorially
 
-**Light only.** No dark mode and no toggle: one surface to design against, and the ÆH mark —
-which is near-black — sits on it without inversion.
+The page is organised the way an analyst's own file is. Two cover stories carry the things that
+are live and running; everything else is a **numbered schedule** — a ruled table where each row
+is `number · engagement · method · result`, the result right-aligned in mono so the figures
+line up down the page, and the caveats pulled out as **numbered footnotes** underneath rather
+than buried in body copy. The editorial half is what keeps it from reading as a spreadsheet:
+a serif display face, an asymmetric hero, a drop cap on the cover story, one pull quote.
 
-Five colours, each with a job. Nothing is decorative.
+### Colour — warm paper, four domains
 
-| Colour | Hex | Text shade | Carries |
-|---|---|---|---|
-| **Amber** | `#F5A524` | `#8A5A05` | The brand. Hero, Ventures, primary CTA |
-| **Green** | `#16A34A` | `#136B34` | Finance & Strategy |
-| **Blue** | `#2563EB` | `#1B5FA0` | Data & Analytics |
-| **Ink** | `#14161A` | `#2A2F37` | Experience, headings, the mark |
-| **Grey** | `#585F6A` / `#656D7A` | — | Everything structural |
+**Light only, and never white.** The surface is `#FDFAF3` — paper, not screen. It sits warmer
+than the portrait's backdrop, so the photograph belongs on the page instead of being cut out
+of it, and the near-black ÆH mark needs no inversion.
 
-Amber reads as financial terminals and instrument panels — finance and precision in one hue —
-and is rare enough in developer portfolios to be recognisable. Green and blue then split the two
-bodies of work a reader is choosing between, and ink anchors the record of what he has actually
-done.
+Each domain owns one hue, carried through its section rule, row numbers, figure column and
+section tag. Each has a **text shade** that passes contrast and a **line shade** used only for
+rules and fills.
 
-**Colour never carries meaning alone.** Every section is labelled in words, and a key at the top
-of the project area states the mapping outright.
+| Domain | Text | Rule / fill | Tint | Carries |
+|---|---|---|---|---|
+| **Amber** | `#8A5509` | `#C47A14` / `#F0A92E` | `#FBEFD8` | Ventures, hero, primary CTA |
+| **Green** | `#1B6B4A` | `#2E9B6B` | `#E2F0E8` | Finance & Strategy |
+| **Blue** | `#1C5A96` | `#2E7CC4` | `#E1ECF7` | Data & Analytics |
+| **Slate** | `#2A2F37` | `#6B7280` | `#EDE8DC` | Experience & Leadership |
+| **Clay** | `#B4471F` | — | `#F9E7DF` | The limits — footnotes, caveats, the NDA note |
 
-Neutrals hold roughly 80% of the screen; the four accents share the remaining 20% and never
-appear in the same block.
+Clay is the one hue that is not a domain. It marks **what the work does not prove** — every
+footnote, every caveat, the hero kicker. Giving the limits their own colour is the palette
+agreeing with voice rule 2.
 
-**Measured contrast** — 28 text pairs checked in place, across every section and state.
-Lowest is **4.7:1**, against a 4.5:1 requirement. Nothing fails.
+Colour is scoped in CSS, not repeated by hand: a section sets `--accent`, `--accent-line`,
+`--accent-fill` and `--accent-soft`, and every component inside it inherits them.
+
+**Colour never carries meaning alone** — every section is named in words and numbered, and
+every footnote marker is a numeral before it is a colour.
+
+**Measured contrast** — computed on the pairs actually used, not estimated. Lowest is **4.6:1**
+against a 4.5:1 requirement for body text. The `*-line` shades are below that and are therefore
+used **only** for rules, borders and fills, which answer to the 3:1 non-text bar.
 
 | Pair | Ratio |
 |---|---|
-| `--text` on `--bg` | 17.3:1 |
-| `--text-muted` on `--bg` | 6.2:1 |
-| `--text-faint` on `--surface-2` (worst neutral) | 4.7:1 |
-| green text on its own tint | 5.7:1 |
-| blue text on its own tint | 5.5:1 |
-| amber text on its own tint | 5.4:1 |
-| ink text on its own tint | 10.3:1 |
-| `--on-brand` on an amber fill | 8.6:1 |
+| `--ink` `#191714` on paper | 17.2:1 |
+| `--ink-2` `#55504A` on paper | 7.7:1 |
+| `--ink-3` `#7A7265` on paper (smallest text on the page) | 4.6:1 |
+| slate on paper | 12.9:1 |
+| blue on paper · on its own tint | 6.8:1 · 5.9:1 |
+| green on paper · on its own tint | 6.2:1 · 5.5:1 |
+| amber text on paper · on its own tint | 6.0:1 · 5.5:1 |
+| clay on paper | 5.2:1 |
+| footnote text `#6B3A26` on clay tint | 7.8:1 |
+| panel text `#6A4A12` on amber tint | 7.1:1 |
+| `#2B1A02` on the amber fill (primary CTA) | 8.3:1 |
 
-Measured, not estimated. An earlier draft set `--text-faint` to `#6B7482`, which measured
-3.6–4.2:1 and failed on every surface; it is now `#656D7A`. Raw amber `#F5A524` is 1.9:1 on
-white and is therefore **never** used as text — only as a fill or a rule.
+Two earlier values failed and were replaced: `--text-faint` at `#6B7482` measured 3.6–4.2:1,
+and the first `--ink-3` at `#8B8375` measured 3.6:1. Raw amber `#C47A14` is 3.3:1 on paper and
+is never used as text.
 
-Semantics stay out of the domain set: warning is `#9A4A24`, a red-brown that cannot be confused
-with the amber rule.
+### Type — three families, three jobs
 
-### Type
+- **Fraunces** (variable serif, optical size 120) — display only: the headline, section titles,
+  project names, figures, pull quotes, the drop cap. It supplies the editorial half of the form.
+- **Archivo** — body and UI. The grotesque closest to the heavy geometry of the ÆH mark.
+- **JetBrains Mono** — anything that is a measurement: the figure column, row numbers, dates,
+  method labels, section tags, captions. If it is mono, it is data.
 
-Two families. **Archivo** is the grotesque closest to the heavy geometry of the ÆH mark, and
-carries both display and body. **JetBrains Mono** marks anything that is data — metrics, counts,
-tags, dates — so numbers read as measurements rather than prose.
-
-Scale on a 1.25 ratio: 12 · 14 · 16 · 20 · 25 · 31 · 39 · 49 · 61.
-Body 16–17px at 1.62 line-height, measure capped at 68 characters. Three weights: 400, 600, 700.
+Three families is one more than the usual ceiling, and it is deliberate: the mono is a data
+marker rather than a voice, and the serif appears only at display sizes. Weights: 400, 600, 700.
+Body 17px at 1.62, measure capped at 62 characters.
 
 ### Space, shape, depth
 
 4px base: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96.
-Radius **3 / 6 / 10px** — tight, because precise reads in the corners. Borders carry structure
-rather than shadows; two shadow levels exist and are used only on raised actions.
+Radius **3 / 4 / 5px**, plus a pill for buttons — tight, because precise reads in the corners.
+Structure is carried by **rules**, not shadows; the page has no shadows at all. Content column
+caps at 1080px.
+
+### Imagery
+
+One photograph, in full colour, on an offset green block — the only place the layout steps out
+of its own grid. Product work appears as framed **plates** (a numbered screenshot with a mono
+caption), the same convention a report uses for an exhibit.
 
 ### Motion
 180ms for feedback, 300ms for transitions, one curve: `cubic-bezier(.2,.8,.2,1)`.
 Motion explains a state change or it does not happen. `prefers-reduced-motion` is honoured, and
-every reveal has a hard fallback to visible.
+the reveal has three independent paths to visible so nothing can stay hidden.
 
 ---
 
 ## 4. The signature element
 
-**The rule.** A 2px line that marks whatever matters, and appears nowhere else. It takes the
-colour of the domain it sits in — amber in the hero and Ventures, green in Finance, blue in
-Analytics, ink in Experience — so the signature also tells you where you are:
+**The numbered schedule row.** `01 · TechnoGlobal · US GAAP · $141M¹` — a serif name, a mono
+method, a right-aligned figure in the domain's colour, and a superscript pointing at the
+footnote that says where the figure stops being trustworthy.
 
-- under the hero headline's key phrase (amber)
-- as the left edge of a card on hover
-- beneath the active nav item (takes the colour of the section in view)
-- as the top edge of the stat strip
-- before every section eyebrow
-
-One detail, repeated in five places. Remove the logo and the rule still identifies the page.
+It is the one detail that would identify the page with the logo removed, and it repeats
+everywhere: the figures band under the hero, the two schedules, the roles in Experience. The
+footnote marker is the part that matters — the layout itself promises that every number has a
+limit printed under it.
 
 ---
 
@@ -160,7 +184,7 @@ One detail, repeated in five places. Remove the logo and the rule still identifi
 | | |
 |---|---|
 | Favicon / app icon | ÆH monogram, `assets/favicon.png`, legible at 16px |
-| Portrait | `assets/adam.jpg`, head and shoulders, toned back so the studio backdrop sits with the palette |
-| Social preview | 1200×630, mark on graphite with the tagline |
-| Resume PDFs | Same two-family pairing; already carry the portfolio URL |
+| Portrait | `assets/adam.jpg`, head and shoulders, **full colour** against the warm paper |
+| Social preview | 1200×630, mark on paper with the headline |
+| Resume PDFs | Finance and Analytics, both linked from the hero and the footer |
 | LinkedIn / GitHub | Same headline wording as the hero, so the story matches |
