@@ -90,8 +90,8 @@ a serif display face, an asymmetric hero, a drop cap on the cover story, one pul
 than the portrait's backdrop, so the photograph belongs on the page instead of being cut out
 of it, and the near-black ÆH mark needs no inversion.
 
-Each domain owns one hue, carried through its section rule, row numbers, figure column and
-section tag. Each has a **text shade** that passes contrast and a **line shade** used only for
+Each domain owns one hue, carried through the rule above its
+heading, its row numbers and its figure column. Each has a **text shade** that passes contrast and a **line shade** used only for
 rules and fills.
 
 | Domain | Text | Rule / fill | Tint | Carries |
@@ -155,8 +155,7 @@ caps at 1080px.
 
 ### Imagery
 
-One photograph, in full colour, on an offset green block — the only place the layout steps out
-of its own grid. Product work appears as framed **plates** (a numbered screenshot with a mono
+One photograph, in full colour, framed by a single hairline rule and nothing else. Product work appears as framed **plates** (a numbered screenshot with a mono
 caption), the same convention a report uses for an exhibit.
 
 ### Motion
@@ -174,6 +173,7 @@ footnote that says where the figure stops being trustworthy.
 
 It is the one detail that would identify the page with the logo removed, and it repeats
 everywhere: the figures band under the hero, the two schedules, the roles in Experience. The
+same rule, 3px and in the domain's colour, sits above every section heading. The
 footnote marker is the part that matters — the layout itself promises that every number has a
 limit printed under it.
 
