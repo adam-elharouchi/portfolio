@@ -14,7 +14,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=73389d9a">
+<link rel="stylesheet" href="assets/site.css?v=2a6734ba">
+<script>
+/* Opt in to motion before the first paint. No JS, or reduced motion requested,
+   means this class is never set and the stylesheet's static state is what renders —
+   so nothing can be left hidden by a script that did not run. */
+try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  document.documentElement.className='js-anim';}catch(e){}
+</script>
 </head>
 <body>
 
@@ -40,7 +47,7 @@
   <div class="hero">
     <div>
       <p class="kick">Finance · Analytics · Boston · Available Dec 2026</p>
-      <h1>The analysis,<br>and the thing<br>that <em>runs it</em>.</h1>
+      <h1><span class="ln">The analysis,</span><span class="ln">and the thing</span><span class="ln">that <em>runs it</em>.</span></h1>
       <p class="dek">
         Nineteen projects. Each states the method, the number it produced, and the
         point where it stops being <span class="hl">trustworthy</span> — including the
@@ -78,7 +85,7 @@
 <main id="main">
 
   <!-- ====================== COVER STORY ====================== -->
-  <section class="ven rv" id="ventures">
+  <section class="ven" id="ventures">
     <div class="shead">
       <h2>AnalytIQ</h2>
       <span class="of">Built &amp; running</span>
@@ -150,7 +157,7 @@
   </section>
 
   <!-- ====================== LUXOR OPS ====================== -->
-  <section class="ven rv">
+  <section class="ven">
     <div class="shead">
       <h2>Luxor Ops</h2>
       <span class="of">Live client build</span>
@@ -207,7 +214,7 @@
   </section>
 
   <!-- ====================== SCHEDULE 1 ====================== -->
-  <section class="fin rv" id="finance">
+  <section class="fin" id="finance">
     <div class="shead">
       <h2>Finance &amp; Strategy</h2>
       <span class="of">10 of 19</span>
@@ -298,7 +305,7 @@
   </section>
 
   <!-- ====================== SCHEDULE 2 ====================== -->
-  <section class="dat rv" id="analytics">
+  <section class="dat" id="analytics">
     <div class="shead">
       <h2>Data &amp; Analytics</h2>
       <span class="of">7 of 19</span>
@@ -370,7 +377,7 @@
   </section>
 
   <!-- ====================== SCHEDULE 3 ====================== -->
-  <section class="exp rv" id="experience">
+  <section class="exp" id="experience">
     <div class="shead">
       <h2>Experience &amp; Leadership</h2>
       <span class="of">Four roles</span>
@@ -492,6 +499,6 @@
 
 </div>
 
-<script src="assets/site.js?v=aa45e6dd" defer></script>
+<script src="assets/site.js?v=38ea44c8" defer></script>
 </body>
 </html>

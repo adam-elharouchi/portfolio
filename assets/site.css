@@ -38,6 +38,7 @@
   --accent-fill:var(--amber-fill); --accent-soft:var(--amber-soft);
 
   --pg:1080px;
+  --ease:cubic-bezier(.2,.8,.2,1);
 }
 
 *{box-sizing:border-box}
@@ -91,10 +92,12 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 
 .kick{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
   color:var(--clay);margin:0 0 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.kick::before{content:"";width:26px;height:3px;background:var(--clay);flex:none}
+.kick::before{content:"";width:26px;height:3px;background:var(--clay);flex:none;
+  transform-origin:left}
 
 h1{font-family:var(--ser);font-size:clamp(2.5rem,6.4vw,4.5rem);line-height:.98;margin:0 0 20px;
   font-weight:600;letter-spacing:-.035em;font-variation-settings:"opsz" 120}
+h1 .ln{display:block}
 h1 em{font-style:italic;font-weight:400;color:var(--green)}
 h1 .hl{background:linear-gradient(to top,var(--amber-soft) 42%,transparent 42%);padding:0 .06em}
 
@@ -103,8 +106,10 @@ h1 .hl{background:linear-gradient(to top,var(--amber-soft) 42%,transparent 42%);
 .cta{display:flex;flex-wrap:wrap;gap:11px}
 .btn{font-family:var(--sans);font-size:.87rem;font-weight:600;padding:12px 21px;
   border-radius:999px;text-decoration:none;border:1px solid var(--ink);color:var(--ink);
-  transition:background .16s,color .16s,border-color .16s;display:inline-block}
-.btn:hover{background:var(--ink);color:var(--paper);text-decoration:none}
+  transition:background .16s,color .16s,border-color .16s,transform .16s var(--ease);
+  display:inline-block}
+.btn:hover{background:var(--ink);color:var(--paper);text-decoration:none;transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
 .btn.p{background:var(--amber-fill);border-color:var(--amber-fill);color:#2B1A02}
 .btn.p:hover{background:var(--amber);border-color:var(--amber);color:#fff}
 .btn.sm{font-size:.8rem;padding:9px 17px}
@@ -154,8 +159,10 @@ section.dat{--accent:var(--blue); --accent-line:var(--blue-line);
 section.exp{--accent:var(--slate);--accent-line:var(--slate-line);
             --accent-fill:var(--slate-fill);--accent-soft:var(--slate-soft)}
 
-.shead{display:flex;align-items:baseline;gap:14px;margin:0 0 7px;flex-wrap:wrap;
-  padding-top:11px;border-top:3px solid var(--accent-line)}
+.shead{position:relative;display:flex;align-items:baseline;gap:14px;margin:0 0 7px;
+  flex-wrap:wrap;padding-top:14px}
+.shead::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:var(--accent-line);transform-origin:left}
 .shead h2{font-family:var(--ser);font-size:clamp(1.7rem,3.7vw,2.4rem);margin:0;font-weight:600;
   letter-spacing:-.028em;line-height:1.08}
 .shead .of{margin-left:auto;font-family:var(--mono);font-size:.68rem;color:var(--ink-3);flex:none}
@@ -180,7 +187,9 @@ section.fin .panel,section.dat .panel,section.exp .panel{color:var(--ink-2)}
 .panel b{color:var(--ink);display:block;font-weight:600}
 .panel a{color:var(--accent);border-bottom:1px solid currentColor}
 
-.quote{margin:30px 0 0;padding:4px 0 4px 26px;border-left:4px solid var(--accent-fill)}
+.quote{position:relative;margin:30px 0 0;padding:4px 0 4px 26px}
+.quote::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:var(--accent-fill);transform-origin:top}
 .quote p{font-family:var(--ser);font-size:clamp(1.3rem,2.9vw,1.9rem);line-height:1.24;
   margin:0 0 10px;font-weight:400;font-style:italic;letter-spacing:-.02em;max-width:26ch;
   color:var(--ink)}
@@ -189,7 +198,9 @@ section.fin .panel,section.dat .panel,section.exp .panel{color:var(--ink-2)}
 
 /* a screenshot, framed like a plate in a report */
 .plate{margin:28px 0 0;display:block}
-.plate img{display:block;width:100%;border:1px solid var(--rule-2);border-radius:4px}
+.plate a{display:block;overflow:hidden;border-radius:4px;border:1px solid var(--rule-2)}
+.plate img{display:block;width:100%;transition:transform .5s var(--ease)}
+.plate a:hover img{transform:scale(1.015)}
 .plate figcaption{font-family:var(--mono);font-size:.63rem;color:var(--ink-3);
   margin-top:8px;letter-spacing:.06em;text-transform:uppercase}
 
@@ -222,7 +233,10 @@ section.fin .panel,section.dat .panel,section.exp .panel{color:var(--ink-2)}
 .sched td.w a{color:inherit;text-decoration:none}
 .sched td.w a:hover{text-decoration:none}
 .sched td.w a::after{content:"";position:absolute;inset:0;z-index:1}  /* whole row clickable */
-.sched tbody tr:hover td.w strong::after{content:" →";color:var(--accent);font-family:var(--sans)}
+.sched td.w strong::after{content:"→";color:var(--accent);font-family:var(--sans);
+  display:inline-block;margin-left:.34em;opacity:0;transform:translateX(-5px);
+  transition:opacity .18s var(--ease),transform .18s var(--ease)}
+.sched tbody tr:hover td.w strong::after{opacity:1;transform:none}
 .sched td.m{width:150px;font-family:var(--mono);font-size:.68rem;color:var(--ink-3);
   text-transform:uppercase;letter-spacing:.07em;padding-right:14px}
 .sched td.v{width:132px;text-align:right;font-family:var(--mono);font-size:1.02rem;
@@ -239,7 +253,9 @@ section.fin .panel,section.dat .panel,section.exp .panel{color:var(--ink-2)}
 /* footnotes — the limits, as margin notes */
 .foot{margin-top:14px;padding:15px 19px;background:var(--clay-soft);border-radius:4px;
   display:grid;grid-template-columns:1fr 1fr;gap:6px 26px}
-.foot p{margin:0;font-size:.79rem;color:var(--clay-ink);line-height:1.55}
+.foot p{margin:-3px -8px;padding:3px 8px;border-radius:3px;font-size:.79rem;
+  color:var(--clay-ink);line-height:1.55;transition:background .22s var(--ease)}
+.foot p.lit{background:rgba(180,71,31,.16)}   /* 6.3:1 — lit by the row above it */
 .foot sup{color:var(--clay);font-family:var(--mono);font-weight:700;font-size:.62rem}
 @media(max-width:760px){.foot{grid-template-columns:1fr}}
 
@@ -296,10 +312,44 @@ footer .colophon{margin:30px 0 0;padding-top:18px;border-top:1px solid var(--rul
   font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;
   color:var(--ink-3);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 
-/* ---------- reveal (decorative only) ------------------------------------ */
-.rv{opacity:0;transform:translateY(12px);
-  transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
-.rv.in{opacity:1;transform:none}
+/* ---------- motion ------------------------------------------------------
+   Everything above is the finished state. The rules below only apply once
+   an inline script in <head> has put `js-anim` on <html>, which it does
+   only when JS runs AND the reader has not asked for reduced motion — so
+   no-JS and reduce-motion both get the static page with nothing hidden.
+   Motion marks a change of state: a schedule drawing itself in, a row
+   offering itself as a link, a footnote answering the row above it.      */
+
+.js-anim .an{opacity:0;transform:translateY(10px);
+  transition:opacity .5s var(--ease) var(--d,0ms),
+             transform .5s var(--ease) var(--d,0ms)}
+.js-anim .an.in{opacity:1;transform:none}
+
+/* the kicker rule draws out */
+.js-anim .kick::before{transform:scaleX(0);transition:transform .5s var(--ease) .1s}
+.js-anim .kick.in::before{transform:scaleX(1)}
+
+/* the signature rule above each section draws left to right */
+.js-anim .shead::before{transform:scaleX(0);transition:transform .7s var(--ease)}
+.js-anim .shead.in::before{transform:scaleX(1)}
+
+/* the pull-quote bar runs down */
+.js-anim .quote::before{transform:scaleY(0);transition:transform .55s var(--ease) .08s}
+.js-anim .quote.in::before{transform:scaleY(1)}
+
+/* schedule rows rule themselves in, one after the other */
+.js-anim .sched tbody tr{border-bottom-color:transparent;
+  transition:background .14s,border-bottom-color .45s var(--ease) var(--d,0ms)}
+.js-anim .sched tbody tr.in{border-bottom-color:var(--rule)}
+
+/* the figure column counts up, so hold its width steady while it does */
+.figs b,.sched td.v{font-variant-numeric:tabular-nums}
+
+/* and if motion is unwelcome, none of it happens — including the hovers,
+   which are not behind the js-anim guard */
 @media (prefers-reduced-motion:reduce){
-  .rv{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{
+    transition-duration:.01ms !important;
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important}
 }
