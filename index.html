@@ -5,500 +5,525 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Adam El Harouchi</title>
-<meta name="description" content="Adam El Harouchi — the analysis, and the thing that runs it. Nineteen projects in finance, analytics and software, each with the method, the number it produced and the point where it stops being trustworthy.">
+<meta name="description" content="Nineteen projects in finance, analytics and software, each one stating the method, the figure it produced and the limit on that figure.">
 <meta property="og:title" content="Adam El Harouchi">
 <meta property="og:type" content="website">
-<meta property="og:description" content="The analysis, and the thing that runs it. Finance, analytics and the products that come out of them.">
+<meta property="og:description" content="Nineteen projects in finance, analytics and software. Each states its method, its figure and the limit on that figure.">
 <meta property="og:image" content="https://adam-elharouchi.github.io/portfolio/assets/aeh-logo.png">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=2a6734ba">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=48e58f35">
 <script>
-/* Opt in to motion before the first paint. No JS, or reduced motion requested,
-   means this class is never set and the stylesheet's static state is what renders —
-   so nothing can be left hidden by a script that did not run. */
+/* Opt in to motion before the first paint. With no JS, or reduced motion asked for,
+   this class is never set and the stylesheet's static state is what renders, so a
+   script that fails to run can never leave the page blank. */
 try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
   document.documentElement.className='js-anim';}catch(e){}
 </script>
 </head>
-<body>
+<body id="top">
 
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="top">
-  <div class="top-in">
+<div class="banner">
+  <div class="container">
+    <p>Open to analyst and consulting roles.</p>
+    <a href="mailto:adamelharouchi5@gmail.com">adamelharouchi5@gmail.com</a>
+  </div>
+</div>
+
+<div class="bar">
+  <div class="container">
     <a class="mark" href="#top">
-      <img src="assets/aeh-mark.png" alt="AEH">
-      <span class="nm">Adam El Harouchi</span>
+      <img src="assets/aeh-mark.png" width="26" height="26" alt="Adam El Harouchi">
+      <span>Adam El Harouchi</span>
     </a>
     <nav aria-label="Sections">
-      <a class="v" href="#ventures">Built</a>
-      <a class="f" href="#finance">Finance</a>
-      <a class="d" href="#analytics">Analytics</a>
-      <a class="e" href="#experience">Experience</a>
+      <a href="#work">The work</a>
+      <a href="#results">Results</a>
+      <a href="#ventures">Built</a>
+      <a href="#experience">Experience</a>
     </nav>
   </div>
 </div>
 
-<div class="pg" id="top">
-
-  <div class="hero">
-    <div>
-      <p class="kick">Finance · Analytics · Boston · Available Dec 2026</p>
-      <h1><span class="ln">The analysis,</span><span class="ln">and the thing</span><span class="ln">that <em>runs it</em>.</span></h1>
-      <p class="dek">
-        Nineteen projects. Each states the method, the number it produced, and the
-        point where it stops being <span class="hl">trustworthy</span> — including the
-        two models that didn't work, and why.
-      </p>
-      <div class="cta">
-        <a class="btn p" href="resume/Adam-El-Harouchi-Resume-Finance.pdf">Finance resume ↓</a>
-        <a class="btn" href="resume/Adam-El-Harouchi-Resume-Business-Analytics.pdf">Analytics resume ↓</a>
-      </div>
-      <div class="meta-links">
-        <a href="https://www.linkedin.com/in/adam-el-harouchi">LinkedIn</a>
-        <a href="https://github.com/adam-elharouchi">GitHub</a>
-        <a href="https://myanalytiq.com">myanalytiq.com</a>
-        <a href="mailto:adamelharouchi5@gmail.com">Email</a>
-      </div>
-    </div>
-
-    <figure class="port">
-      <img src="assets/adam.jpg" width="760" height="951" alt="Adam El Harouchi" fetchpriority="high">
-      <figcaption>
-        <b>ADAM EL HAROUCHI</b>
-        BBA Finance &amp; Business Analytics (STEM)<br>
-        Hult International · Boston
-      </figcaption>
-    </figure>
-  </div>
-
-  <div class="figs">
-    <div><b class="v">19</b><span>Projects</span></div>
-    <div><b class="v">41</b><span>AnalytIQ users</span></div>
-    <div><b class="v">$500K+</b><span>Proposals approved</span></div>
-    <div><b class="v">800+</b><span>Assets migrated</span></div>
-  </div>
-
 <main id="main">
 
-  <!-- ====================== COVER STORY ====================== -->
-  <section class="ven" id="ventures">
-    <div class="shead">
-      <h2>AnalytIQ</h2>
-      <span class="of">Built &amp; running</span>
-    </div>
-    <p class="lede">
-      Live at <a href="https://myanalytiq.com">myanalytiq.com</a> — 4 professors, 5 classes,
-      41 registered users, 83 exercises generated from their own course material.
-    </p>
-
-    <div class="cover">
+  <!-- ===== hero: Banner ===== -->
+  <section class="hero">
+    <div class="container">
+      <h1 class="an">Nineteen projects, each with its limit.</h1>
       <div>
-        <p class="drop">
-          Analytics professors can't assign much code, because grading it means either reading
-          every submission by hand or comparing it to a reference answer as text. Text comparison
-          doesn't measure correctness — two right answers rarely look alike.
-        </p>
-        <p>
-          AnalytIQ takes a professor's own chapter, generates exercises <strong>with executable
-          test cases</strong> from it, and scores submissions by <strong>running the code and
-          checking the actual output</strong>. It plugs into the institution's existing LMS over
-          LTI 1.3, so students never create an account and grades flow straight back to the
-          gradebook.
-        </p>
-        <div class="quote">
-          <p>No string similarity anywhere in the grading path.</p>
-          <cite>AnalytIQ — design note</cite>
+        <p class="lead an" style="--d:70ms">Finance, analytics, and the two products that came out of them.</p>
+        <div class="acts an" style="--d:140ms">
+          <a class="btn btn--primary" href="resume/Adam-El-Harouchi-Resume-Finance.pdf">Finance resume</a>
+          <a class="btn" href="resume/Adam-El-Harouchi-Resume-Business-Analytics.pdf">Analytics resume</a>
         </div>
-      </div>
-      <div class="panel">
-        <i>In use at Hult</i><b>4 professors · 5 classes</b><b>41 users · 83 exercises</b>
-        <i>Stack</i><b>Flask · PostgreSQL</b><b>Redis + Celery · Gemini</b>
-        <i>Scale</i><b>39,800 lines Python</b><b>710 commits · 66 tests</b>
-        <i>Grades</i><b>Python · R · JS · SQL · Java</b>
-        <i>Auth</i><b>JWT · OIDC · LTI 1.3</b>
-        <i>Sandbox</i><b>subprocess · RLIMIT</b><b>import blocklists</b>
-      </div>
-    </div>
-
-    <figure class="plate">
-      <a href="https://myanalytiq.com">
-        <img src="01-analytiq/screenshots/01-landing-hero.jpg" width="800" height="600" loading="lazy"
-             alt="AnalytIQ landing page: your syllabus, interactive labs, in under 60 seconds.">
-      </a>
-      <figcaption>Plate 1 — myanalytiq.com</figcaption>
-    </figure>
-
-    <div class="strip">
-      <div>
-        <h3>Now also a native app</h3>
-        <p>
-          iOS and Android in <b>Expo / React Native + TypeScript</b>. Photograph slides and notes;
-          get flashcards, practice questions and worked solutions, each <strong>traced back to the
-          page it came from</strong>. ~5,300 lines of TS, 12 test files, typecheck + lint + test
-          in CI.
-        </p>
-      </div>
-      <div class="shots">
-        <img src="01-analytiq/screenshots/app-home.png" alt="AnalytIQ app home: 25 cards due" loading="lazy">
-        <img src="01-analytiq/screenshots/app-review.png" alt="AnalytIQ app review card traced back to page 1" loading="lazy">
-      </div>
-    </div>
-
-    <div class="sfoot">
-      <div class="links">
-        <a href="https://github.com/adam-elharouchi/portfolio/tree/main/01-analytiq">Full write-up →</a>
-        <a href="https://myanalytiq.com">Open the product →</a>
       </div>
     </div>
   </section>
 
-  <!-- ====================== LUXOR OPS ====================== -->
-  <section class="ven">
-    <div class="shead">
-      <h2>Luxor Ops</h2>
-      <span class="of">Live client build</span>
-    </div>
-    <p class="lede">
-      <a href="https://luxor-ops-sopv.onrender.com">luxor-ops-sopv.onrender.com</a>
-      — deployed, sign-in required.
-    </p>
-
-    <div class="cover">
-      <div>
-        <p>
-          Luxor Cafe in Cambridge runs on three systems that don't talk: Clover for sales, Sling
-          for a schedule rebuilt by hand every week, and <strong>nothing at all</strong> for stock.
-          Luxor Ops connects them around one idea — <strong>every sale the cafe already records
-          should drive everything downstream</strong>: what to restock, who to schedule, and which
-          quiet hours need a promotion.
-        </p>
-        <p>
-          Sales draw down ingredients through recipes, so usage is tracked without anyone recording
-          it — reorder points, and a variance view that makes spills and spoilage visible for the
-          first time. Stock is counted by barcode on a phone. Promotions come off the same data and
-          are <strong>held back when stock is low</strong>: it won't promote a Hazelnut Latte while
-          the syrup is short.
-        </p>
-        <div class="quote">
-          <p>The solver decides the schedule; the AI only explains it.</p>
-          <cite>Luxor Ops — why CP-SAT, not a prompt</cite>
+  <!-- ===== the register ===== -->
+  <section id="work">
+    <div class="container">
+      <div class="sheet">
+        <div class="sheet-top">
+          <h2>The register</h2>
+          <p class="folio">Seventeen analyses, 2024 to 2026: ten in
+            <a href="#finance">finance and strategy</a>, seven in
+            <a href="#analytics">data and analytics</a>. The two products are below.</p>
         </div>
-      </div>
-      <div class="panel">
-        <i>Stack</i><b>Flask · PostgreSQL</b><b>Supabase · Render</b>
-        <i>Solver</i><b>OR-Tools CP-SAT</b><b>coverage · availability · fairness</b>
-        <i>AI</i><b>Claude API — summaries,</b><b>promo drafts only</b>
-        <i>Scale</i><b>9,300 lines Python</b><b>64 commits · 21 test files</b>
-        <i>Data</i><b>18 migrations</b>
-        <i>Scanning</i><b>zxing-cpp · XCTest</b>
-      </div>
-    </div>
 
-    <div class="sfoot">
-      <p class="skills">
-        <b>Also built</b>
-        <a href="https://github.com/adam-elharouchi/portfolio/tree/main/05-software/budgeting-app">a personal finance dashboard</a>
-        with live Plaid bank linking, and
-        <a href="https://github.com/adam-elharouchi/portfolio/tree/main/05-software/interview-simulator">a voice interview simulator</a>
-        on the Claude API.
-      </p>
-      <div class="links">
-        <a href="https://github.com/adam-elharouchi/portfolio/tree/main/07-luxor-ops">Case study →</a>
-        <a href="https://github.com/adam-elharouchi/portfolio/tree/main/05-software">Software folder →</a>
+        <table class="sched">
+          <caption class="visually-hidden">Seventeen projects with their method, result and the limit on that result.</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span class="visually-hidden">Number</span></th>
+              <th scope="col">Project</th>
+              <th scope="col" class="m">Method</th>
+              <th scope="col" class="r">Result</th>
+            </tr>
+          </thead>
+
+          <tbody id="finance">
+            <tr class="grp"><th colspan="4" scope="colgroup">Finance and strategy</th></tr>
+            <tr>
+              <td class="ix">01</td>
+              <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/02-finance/technoglobal-forensic-accounting"><strong>TechnoGlobal</strong><span>Forensic accounting: 8 red flags, 3 of them fraudulent</span></a></td>
+              <td class="m">US GAAP</td><td class="r">$141M<sup>1</sup></td>
+            </tr>
+            <tr>
+              <td class="ix">02</td>
+              <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/02-finance/amazon-investment-proposal"><strong>Amazon (AMZN)</strong><span>Equity research on a 33-sheet bottom-up model</span></a></td>
+              <td class="m">DCF, FCFF</td><td class="r">+29.5%<sup>2</sup></td>
+            </tr>
+            <tr>
+              <td class="ix">03</td>
+              <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/02-finance/coca-cola-equity-analysis"><strong>Coca-Cola (KO)</strong><span>Three methods, three answers, reconciled</span></a></td>
+              <td class="m">Comps, DDM</td><td class="r">fair<sup>3</sup></td>
+            </tr>
+            <tr>
+              <td class="ix">04</td>
+              <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/02-finance/bigtech-quarterly-analysis"><strong>BigTech</strong><span>Nine quarters with churn underneath, FY24 projected</span></a></td>
+              <td class="m">Three-statement</td><td class="r">~500 formulas</td>
+            </tr>
+            <tr>
+              <td class="ix">05</td>
+              <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/02-finance/walmart-sales-forecasting"><strong>Walmart</strong><span>Seven forecasting methods built side by side</span></a></td>
+              <td class="m">Holt-Winters, ETS</td><td class="r">12 sheets</td>
+            </tr>
+            <tr>
+              <td class="ix">06</td>
+              <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/02-finance/best-buy-capital-budgeting"><strong>Best Buy</strong><span>Four criteria, because they disagree</span></a></td>
+              <td class="m">NPV, IRR, PI</td><td class="r">~10% IRR<sup>4</sup></td>
+            </tr>
+            <tr>
+              <td class="ix">07</td>
+              <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/02-finance/portfolio-risk-management"><strong>Portfolio risk</strong><span>One shock, three holdings, opposite directions</span></a></td>
+              <td class="m">Hedging</td><td class="r">10% stop</td>
+            </tr>
+            <tr>
+              <td class="ix">08</td>
+              <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/04-strategic-consulting/korn-ferry-ai-measurement"><strong>Korn Ferry</strong><span>Live client: measuring AI quality, not time saved</span></a></td>
+              <td class="m">Strategy</td><td class="r">2 systems</td>
+            </tr>
+            <tr>
+              <td class="ix">09</td>
+              <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/04-strategic-consulting/aeroshield-operations-capstone"><strong>AeroShield</strong><span>A working operations platform, delivered to the client</span></a></td>
+              <td class="m">Operations</td><td class="r">6 modules</td>
+            </tr>
+            <tr>
+              <td class="ix">10</td>
+              <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/04-strategic-consulting/brunk-industries-ops-scoring"><strong>Brunk Industries</strong><span>Internship: a composite part-level operations score</span></a></td>
+              <td class="m">Metric design</td><td class="r">5,000×<sup>5</sup></td>
+            </tr>
+          </tbody>
+
+          <tbody id="analytics">
+            <tr class="grp"><th colspan="4" scope="colgroup">Data and analytics</th></tr>
+            <tr>
+              <td class="ix">11</td>
+              <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/03-business-analytics/credit-card-fraud-detection"><strong>Credit card fraud</strong><span>284,807 transactions, 0.17% of them fraud</span></a></td>
+              <td class="m">SMOTE</td><td class="r">87.8%<sup>6</sup></td>
+            </tr>
+            <tr>
+              <td class="ix">12</td>
+              <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/03-business-analytics/football-player-valuation"><strong>Player market value</strong><span>Tuned gradient boosting, MAE €149k</span></a></td>
+              <td class="m">Regression</td><td class="r">R² .992<sup>7</sup></td>
+            </tr>
+            <tr>
+              <td class="ix">13</td>
+              <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/03-business-analytics/breast-cancer-classification"><strong>Breast cancer diagnosis</strong><span>KBest and LASSO independently pick the same 2 features</span></a></td>
+              <td class="m">Feature selection</td><td class="r">97.98%</td>
+            </tr>
+            <tr>
+              <td class="ix">14</td>
+              <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/03-business-analytics/titanic-survival"><strong>Titanic survival</strong><span>Scaling moves KNN and SVM; tree models do not budge</span></a></td>
+              <td class="m">Model comparison</td><td class="r">81.0%</td>
+            </tr>
+            <tr>
+              <td class="ix">15</td>
+              <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/03-business-analytics/sql-dreamhome-labs"><strong>DreamHome SQL</strong><span>Joins across 5+ tables, set operations, correlated subqueries, DDL</span></a></td>
+              <td class="m">SQL</td><td class="r">137 queries</td>
+            </tr>
+            <tr>
+              <td class="ix">16</td>
+              <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/03-business-analytics/nyc-schools-eda"><strong>NYC school demographics</strong><span>~1,800 schools, after handling DOE privacy suppression</span></a></td>
+              <td class="m">EDA, clustering</td><td class="r">k = 2<sup>8</sup></td>
+            </tr>
+            <tr>
+              <td class="ix">17</td>
+              <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/03-business-analytics/airbnb-vienna-regression"><strong>Airbnb Vienna pricing</strong><span>8,302 listings, SEMMA, entire-home premium +€27</span></a></td>
+              <td class="m">Regression</td><td class="r">R² .13<sup>9</sup></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="notes">
+          <p class="note" id="n1"><b>1</b> Net income overstated. The restatement moved debt-to-equity to 1.04×, through the covenant.</p>
+          <p class="note" id="n2"><b>2</b> Base case $292.99; bear case $212.05 if fulfilment reaches 17% of sales.</p>
+          <p class="note" id="n3"><b>3</b> The DDM is the outlier and is discarded, not banked: a gap of 1.13% between r and g makes it unstable.</p>
+          <p class="note" id="n4"><b>4</b> Supplier concentration at 57% is the margin risk, and it is named in the recommendation.</p>
+          <p class="note" id="n5"><b>5</b> Returns weighted 5,000× against scrap at 1.5×, validated against Brunk’s own metric. Approved by leadership.</p>
+          <p class="note" id="n6"><b>6</b> Recall, at 6.4% precision: 1,912 false positives to catch 130 frauds. A cost decision, not a score.</p>
+          <p class="note" id="n7"><b>7</b> Suspiciously high. Likely target leakage, flagged rather than celebrated. The chart below is the evidence.</p>
+          <p class="note" id="n8"><b>8</b> Silhouette 0.254. Weak separation, and reported as weak.</p>
+          <p class="note" id="n9"><b>9</b> A weak model. The variance lives in photos and amenities, not in the data I had.</p>
+        </div>
+
+        <div class="sheet-foot">
+          <p class="skills"><b>Methods.</b> DCF and FCFF, WACC and CAPM, DDM, comparable company analysis, multiples,
+            time-series forecasting (Holt-Winters, ETS), capital budgeting (NPV, IRR, PI, payback),
+            US GAAP (ASC 606, 326, 330, 250, 360, 842, 985-20), statement restatement, earnings-management
+            detection, hedging, 4Vs and process analysis, theory-of-constraints reasoning, metric design.
+            pandas, numpy, scikit-learn, LightGBM, imbalanced-learn, matplotlib, seaborn, SQL, regression,
+            classification, clustering, PCA, feature selection, hyperparameter tuning, ROC and AUC,
+            precision and recall, SEMMA.</p>
+          <div class="links">
+            <a href="https://github.com/adam-elharouchi/portfolio/tree/main/02-finance">Finance folder</a>
+            <a href="https://github.com/adam-elharouchi/portfolio/tree/main/04-strategic-consulting">Strategy folder</a>
+            <a href="https://github.com/adam-elharouchi/portfolio/tree/main/03-business-analytics">Analytics folder</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ====================== SCHEDULE 1 ====================== -->
-  <section class="fin" id="finance">
-    <div class="shead">
-      <h2>Finance &amp; Strategy</h2>
-      <span class="of">10 of 19</span>
+  <!-- ===== the switcher: three results read honestly ===== -->
+  <section class="band band--paper2" id="results">
+    <div class="container">
+      <div class="head">
+        <h2>Three results, read honestly</h2>
+        <p class="lead">My own plots, from the notebooks in this repository.</p>
+      </div>
+
+      <fieldset class="sw">
+        <legend class="visually-hidden">Choose a result to read</legend>
+        <input type="radio" name="result" id="r1" checked>
+        <input type="radio" name="result" id="r2">
+        <input type="radio" name="result" id="r3">
+        <div class="sw-tabs">
+          <label for="r1">Player market value</label>
+          <label for="r2">NYC school demographics</label>
+          <label for="r3">Titanic survival</label>
+        </div>
+        <div class="sw-body">
+
+          <div class="sw-panel" id="p1">
+            <figure class="plate">
+              <img src="assets/plates/leakage.png" width="790" height="590" loading="lazy"
+                   alt="Gradient boosting feature importance: Release Clause 0.68, Overall 0.26, every other feature near zero.">
+              <figcaption>Gradient boosting feature importance, top 15 features.</figcaption>
+            </figure>
+            <div class="reading">
+              <h3>R² .992 is not skill</h3>
+              <p>One feature, Release Clause, carries 0.68 of the model’s importance. A release clause is
+                written as a multiple of market value, which is the thing being predicted.</p>
+              <p class="verdict">The model is reading the answer. I reported the score as leakage, not as
+                performance.</p>
+              <p class="links"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/03-business-analytics/football-player-valuation">Open the notebook</a></p>
+            </div>
+          </div>
+
+          <div class="sw-panel" id="p2">
+            <figure class="plate">
+              <img src="assets/plates/clusters.png" width="1080" height="780" loading="lazy"
+                   alt="K-means clustering at k equals 2 in PCA space: two clusters whose centroids separate but whose points overlap heavily.">
+              <figcaption>K-means at k = 2, plotted in PCA space. PC1 holds 21.2% of variance.</figcaption>
+            </figure>
+            <div class="reading">
+              <h3>Two clusters that barely are</h3>
+              <p>The centroids sit apart, so the elbow and the silhouette both pick k = 2. The points
+                themselves form one cloud with a seam down the middle.</p>
+              <p class="verdict">Silhouette 0.254. I kept the result and said in the write-up that the
+                separation is weak.</p>
+              <p class="links"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/03-business-analytics/nyc-schools-eda">Open the notebook</a></p>
+            </div>
+          </div>
+
+          <div class="sw-panel" id="p3">
+            <figure class="plate">
+              <img src="assets/plates/roc.png" width="855" height="710" loading="lazy"
+                   alt="ROC curves for five scaled models: logistic and LASSO at AUC 0.85, KNN 0.83, Gaussian naive Bayes 0.81, decision tree 0.78.">
+              <figcaption>ROC curves for five models on the scaled data.</figcaption>
+            </figure>
+            <div class="reading">
+              <h3>What scaling actually moves</h3>
+              <p>Five models, trained twice, once on raw features and once on scaled ones. KNN and SVM
+                move; the tree models sit exactly where they were.</p>
+              <p class="verdict">Distance-based models care about units. Tree splits do not. The comparison
+                is the finding, not the 81.0%.</p>
+              <p class="links"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/03-business-analytics/titanic-survival">Open the notebook</a></p>
+            </div>
+          </div>
+
+        </div>
+      </fieldset>
     </div>
-    <p class="lede">
-      Valuation, forensic accounting, forecasting, capital budgeting and live client advisory —
-      the models ship with the write-ups.
-    </p>
+  </section>
 
-    <table class="sched">
-      <thead>
-        <tr><th scope="col"><span class="sr">No.</span></th><th scope="col">Engagement</th>
-            <th scope="col" class="m">Method</th><th scope="col" class="n">Result</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="ix">01</td>
-          <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/02-finance/technoglobal-forensic-accounting"><strong>TechnoGlobal</strong><span>Forensic accounting — 8 red flags, 3 fraudulent</span></a></td>
-          <td class="m">US GAAP</td><td class="v">$141M<sup>1</sup></td>
-        </tr>
-        <tr>
-          <td class="ix">02</td>
-          <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/02-finance/amazon-investment-proposal"><strong>Amazon (AMZN)</strong><span>Equity research, 33-sheet bottom-up model</span></a></td>
-          <td class="m">DCF / FCFF</td><td class="v">+29.5%<sup>2</sup></td>
-        </tr>
-        <tr>
-          <td class="ix">03</td>
-          <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/02-finance/coca-cola-equity-analysis"><strong>Coca-Cola (KO)</strong><span>Three methods, three answers, reconciled</span></a></td>
-          <td class="m">Comps + DDM</td><td class="v">fair<sup>3</sup></td>
-        </tr>
-        <tr>
-          <td class="ix">04</td>
-          <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/02-finance/bigtech-quarterly-analysis"><strong>BigTech</strong><span>Nine quarters with churn underneath, FY24 projected</span></a></td>
-          <td class="m">Three-statement</td><td class="v">~500 formulas</td>
-        </tr>
-        <tr>
-          <td class="ix">05</td>
-          <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/02-finance/walmart-sales-forecasting"><strong>Walmart</strong><span>Seven forecasting methods built side by side</span></a></td>
-          <td class="m">Holt-Winters · ETS</td><td class="v">12 sheets</td>
-        </tr>
-        <tr>
-          <td class="ix">06</td>
-          <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/02-finance/best-buy-capital-budgeting"><strong>Best Buy</strong><span>Four criteria, because they disagree</span></a></td>
-          <td class="m">NPV · IRR · PI</td><td class="v">~10% IRR<sup>4</sup></td>
-        </tr>
-        <tr>
-          <td class="ix">07</td>
-          <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/02-finance/portfolio-risk-management"><strong>Portfolio risk</strong><span>One shock, three holdings, opposite directions</span></a></td>
-          <td class="m">Hedging</td><td class="v">10% stop</td>
-        </tr>
-        <tr>
-          <td class="ix">08</td>
-          <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/04-strategic-consulting/korn-ferry-ai-measurement"><strong>Korn Ferry</strong><span>Live client — measuring AI quality, not time saved</span></a></td>
-          <td class="m">Strategy</td><td class="v">2 systems</td>
-        </tr>
-        <tr>
-          <td class="ix">09</td>
-          <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/04-strategic-consulting/aeroshield-operations-capstone"><strong>AeroShield</strong><span>A working operations platform, delivered to the client</span></a></td>
-          <td class="m">Operations</td><td class="v">6 modules</td>
-        </tr>
-        <tr>
-          <td class="ix">10</td>
-          <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/04-strategic-consulting/brunk-industries-ops-scoring"><strong>Brunk Industries</strong><span>Internship — a composite part-level OPS score</span></a></td>
-          <td class="m">Metric design</td><td class="v">5,000×<sup>5</sup></td>
-        </tr>
-      </tbody>
-    </table>
+  <!-- ===== showcase: AnalytIQ ===== -->
+  <section class="band band--tall" id="ventures">
+    <div class="container">
+      <div class="head">
+        <h2>AnalytIQ</h2>
+        <p class="lead">Live at <a href="https://myanalytiq.com">myanalytiq.com</a>. Four professors,
+          five classes, 41 registered users, 83 exercises generated from their own course material.</p>
+      </div>
 
-    <div class="foot">
-      <p><sup>1</sup> Net income overstated. The restatement moved debt-to-equity to 1.04× — through the covenant.</p>
-      <p><sup>2</sup> Base case $292.99; bear case $212.05 if fulfilment reaches 17% of sales.</p>
-      <p><sup>3</sup> The DDM is the outlier and is discarded, not banked — an r−g of 1.13% makes it unstable.</p>
-      <p><sup>4</sup> Supplier concentration at 57% is the margin risk, and it is named in the recommendation.</p>
-      <p><sup>5</sup> Returns weighted 5,000× against scrap at 1.5×, validated against Brunk's own metric. Approved by leadership.</p>
-    </div>
+      <div class="show-lead">
+        <figure class="plate">
+          <a href="https://myanalytiq.com">
+            <img src="01-analytiq/screenshots/01-landing-hero.jpg" width="800" height="600" loading="lazy"
+                 alt="The AnalytIQ landing page: your syllabus, interactive labs, in under 60 seconds.">
+          </a>
+          <figcaption>myanalytiq.com, the professor’s entry point.</figcaption>
+        </figure>
+      </div>
 
-    <div class="sfoot">
-      <p class="skills"><b>Skills</b> DCF / FCFF · WACC &amp; CAPM · DDM · comparable company analysis ·
-        multiples · time-series forecasting (Holt-Winters, ETS) · capital budgeting (NPV, IRR, PI,
-        payback) · US GAAP (ASC 606, 326, 330, 250, 360, 842, 985-20) · statement restatement ·
-        earnings-management detection · hedging · 4Vs and process analysis · theory-of-constraints
-        reasoning · metric design · brand positioning</p>
-      <div class="links">
-        <a href="https://github.com/adam-elharouchi/portfolio/tree/main/02-finance">Finance folder →</a>
-        <a href="https://github.com/adam-elharouchi/portfolio/tree/main/04-strategic-consulting">Strategy folder →</a>
+      <div class="cols">
+        <div class="prose">
+          <p>Analytics professors cannot assign much code, because grading it means reading every
+            submission by hand or comparing it to a reference answer as text. Text comparison does not
+            measure correctness: two right answers rarely look alike.</p>
+          <p>AnalytIQ takes a professor’s own chapter, generates exercises <strong>with executable test
+            cases</strong> from it, and scores submissions by <strong>running the code and checking the
+            output</strong>. It plugs into the institution’s existing LMS over LTI 1.3, so students never
+            create an account and grades flow back to the gradebook.</p>
+          <blockquote>
+            <p>No string similarity anywhere in the grading path.</p>
+            <cite>AnalytIQ, design note</cite>
+          </blockquote>
+        </div>
+        <dl class="spec">
+          <dt>In use at Hult</dt><dd>4 professors, 5 classes</dd>
+          <dt>Registered</dt><dd>41 users, 83 exercises</dd>
+          <dt>Stack</dt><dd>Flask, PostgreSQL, Redis, Celery, Gemini</dd>
+          <dt>Scale</dt><dd>39,800 lines Python</dd>
+          <dt>History</dt><dd>710 commits, 66 tests</dd>
+          <dt>Grades</dt><dd>Python, R, JS, SQL, Java</dd>
+          <dt>Auth</dt><dd>JWT, OIDC, LTI 1.3</dd>
+          <dt>Sandbox</dt><dd>subprocess, RLIMIT, import blocklists</dd>
+        </dl>
+      </div>
+
+      <div class="strip">
+        <div class="prose">
+          <h3>Now also a native app</h3>
+          <p>iOS and Android in Expo, React Native and TypeScript. Photograph slides and notes; get
+            flashcards, practice questions and worked solutions, each <strong>traced back to the page it
+            came from</strong>. About 5,300 lines of TypeScript, 12 test files, typecheck, lint and test
+            in CI.</p>
+          <p class="links"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/01-analytiq">Read the full write-up</a></p>
+        </div>
+        <div class="shots">
+          <img src="01-analytiq/screenshots/app-home.png" width="620" height="1348" loading="lazy"
+               alt="The AnalytIQ app home screen showing 25 cards due.">
+          <img src="01-analytiq/screenshots/app-review.png" width="620" height="1348" loading="lazy"
+               alt="An AnalytIQ review card traced back to page 1 of the source material.">
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ====================== SCHEDULE 2 ====================== -->
-  <section class="dat" id="analytics">
-    <div class="shead">
-      <h2>Data &amp; Analytics</h2>
-      <span class="of">7 of 19</span>
-    </div>
-    <p class="lede">
-      Machine learning and SQL. Two of these models are weak, and they are here with the numbers
-      that say so.
-    </p>
+  <!-- ===== split: Luxor Ops ===== -->
+  <section class="band band--paper2">
+    <div class="container">
+      <div class="head">
+        <h2>Luxor Ops</h2>
+        <p class="lead">Deployed at <a href="https://luxor-ops-sopv.onrender.com">luxor-ops-sopv.onrender.com</a>,
+          sign-in required.</p>
+      </div>
 
-    <table class="sched">
-      <thead>
-        <tr><th scope="col"><span class="sr">No.</span></th><th scope="col">Problem</th>
-            <th scope="col" class="m">Method</th><th scope="col" class="n">Result</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="ix">11</td>
-          <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/03-business-analytics/credit-card-fraud-detection"><strong>Credit card fraud</strong><span>284,807 transactions, 0.17% of them fraud</span></a></td>
-          <td class="m">SMOTE</td><td class="v">87.8%<sup>6</sup></td>
-        </tr>
-        <tr>
-          <td class="ix">12</td>
-          <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/03-business-analytics/football-player-valuation"><strong>Player market value</strong><span>Tuned gradient boosting, MAE €149k</span></a></td>
-          <td class="m">Regression</td><td class="v">R² .992<sup>7</sup></td>
-        </tr>
-        <tr>
-          <td class="ix">13</td>
-          <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/03-business-analytics/breast-cancer-classification"><strong>Breast cancer diagnosis</strong><span>KBest and LASSO independently pick the same 2 features</span></a></td>
-          <td class="m">Feature selection</td><td class="v">97.98%</td>
-        </tr>
-        <tr>
-          <td class="ix">14</td>
-          <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/03-business-analytics/titanic-survival"><strong>Titanic survival</strong><span>Scaling moves KNN and SVM; tree models don't budge</span></a></td>
-          <td class="m">Model comparison</td><td class="v">81.0%</td>
-        </tr>
-        <tr>
-          <td class="ix">15</td>
-          <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/03-business-analytics/sql-dreamhome-labs"><strong>DreamHome SQL</strong><span>Joins across 5+ tables, set operations, correlated subqueries, DDL</span></a></td>
-          <td class="m">SQL</td><td class="v">137 queries</td>
-        </tr>
-        <tr>
-          <td class="ix">16</td>
-          <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/03-business-analytics/nyc-schools-eda"><strong>NYC school demographics</strong><span>~1,800 schools, after handling DOE privacy suppression</span></a></td>
-          <td class="m">EDA + clustering</td><td class="v">k = 2<sup>8</sup></td>
-        </tr>
-        <tr>
-          <td class="ix">17</td>
-          <td class="w"><a href="https://github.com/adam-elharouchi/portfolio/tree/main/03-business-analytics/airbnb-vienna-regression"><strong>Airbnb Vienna pricing</strong><span>8,302 listings, SEMMA, entire-home premium +€27</span></a></td>
-          <td class="m">Regression</td><td class="v">R² .13<sup>9</sup></td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="foot">
-      <p><sup>6</sup> Recall, at 6.4% precision — 1,912 false positives to catch 130 frauds. A cost decision, not a score.</p>
-      <p><sup>7</sup> Suspiciously high. Likely target leakage — flagged, not celebrated.</p>
-      <p><sup>8</sup> Silhouette 0.254. Weak separation, and reported as weak.</p>
-      <p><sup>9</sup> A weak model. The variance lives in photos and amenities, not in the data I had.</p>
-    </div>
-
-    <div class="sfoot">
-      <p class="skills"><b>Skills</b> pandas · numpy · scikit-learn · LightGBM · imbalanced-learn ·
-        matplotlib · seaborn · SQL · regression · classification · clustering · PCA ·
-        feature selection · hyperparameter tuning · ROC/AUC and precision–recall · SEMMA</p>
-      <div class="links">
-        <a href="https://github.com/adam-elharouchi/portfolio/tree/main/03-business-analytics">Analytics folder →</a>
+      <div class="split">
+        <div class="prose">
+          <p>Luxor Cafe in Cambridge runs on three systems that do not talk to each other: Clover for
+            sales, Sling for a schedule rebuilt by hand every week, and nothing at all for stock. Luxor
+            Ops connects them around one idea: <strong>every sale the cafe already records should drive
+            everything downstream</strong>.</p>
+          <p>Sales draw ingredients down through recipes, so usage is tracked without anyone recording it.
+            That gives reorder points and a variance view that makes spills and spoilage visible for the
+            first time. Stock is counted by barcode on a phone. Promotions come off the same data and are
+            <strong>held back when stock is low</strong>, so it will not promote a Hazelnut Latte while
+            the syrup is short.</p>
+          <blockquote>
+            <p>The solver decides the schedule; the AI only explains it.</p>
+            <cite>Luxor Ops, on choosing CP-SAT over a prompt</cite>
+          </blockquote>
+        </div>
+        <div>
+          <dl class="spec">
+            <dt>Stack</dt><dd>Flask, PostgreSQL, Supabase, Render</dd>
+            <dt>Solver</dt><dd>OR-Tools CP-SAT</dd>
+            <dt>Constraints</dt><dd>coverage, availability, fairness</dd>
+            <dt>AI</dt><dd>Claude API, summaries and promo drafts only</dd>
+            <dt>Scale</dt><dd>9,300 lines Python</dd>
+            <dt>History</dt><dd>64 commits, 21 test files</dd>
+            <dt>Data</dt><dd>18 migrations</dd>
+            <dt>Scanning</dt><dd>zxing-cpp, XCTest</dd>
+          </dl>
+          <p class="aside">Also built: a
+            <a href="https://github.com/adam-elharouchi/portfolio/tree/main/05-software/budgeting-app">personal finance dashboard</a>
+            with live Plaid bank linking, and a
+            <a href="https://github.com/adam-elharouchi/portfolio/tree/main/05-software/interview-simulator">voice interview simulator</a>
+            on the Claude API.</p>
+          <p class="links" style="margin-top:var(--space-lg)">
+            <a href="https://github.com/adam-elharouchi/portfolio/tree/main/07-luxor-ops">Read the case study</a>
+            <a href="https://github.com/adam-elharouchi/portfolio/tree/main/05-software" style="margin-left:var(--space-lg)">Software folder</a>
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ====================== SCHEDULE 3 ====================== -->
-  <section class="exp" id="experience">
-    <div class="shead">
-      <h2>Experience &amp; Leadership</h2>
-      <span class="of">Four roles</span>
+  <!-- ===== rows: experience ===== -->
+  <section class="band band--tall" id="experience">
+    <div class="container">
+      <div class="head">
+        <h2>Experience</h2>
+        <p class="lead">Finance, business intelligence and my own venture, with what each role
+          actually produced.</p>
+      </div>
+
+      <div class="roles">
+
+        <article class="role">
+          <div>
+            <h3>Founder</h3>
+            <span class="org">AnalytIQ</span>
+            <span class="when">Dec 2025 to present, Cambridge MA</span>
+          </div>
+          <ul>
+            <li>Built and scaled an AI analytics learning platform to <b>41 registered users across
+              4 professors and 5 classes</b>, generating <b>83 exercises</b> from their own course
+              material.</li>
+            <li>Architected the full stack, Flask with Supabase and PostgreSQL plus GenAI orchestration,
+              and integrated <b>LTI 1.3</b> for LMS interoperability. Drove the product from 0 to V2
+              across dual professor and student portals. <a href="#ventures">See the AnalytIQ write-up</a></li>
+          </ul>
+        </article>
+
+        <article class="role">
+          <div>
+            <h3>Business Intelligence and Analyst Intern</h3>
+            <span class="org">Blue Green</span>
+            <span class="when">Sep to Dec 2025, hybrid</span>
+            <p class="prev">Promoted from Data Analyst and Migration Intern, Jun to Sep 2025</p>
+          </div>
+          <ul>
+            <li>Project lead on a full-scale cloud data migration: <b>800+</b> workbooks, dashboards and
+              datasets from legacy GCP Sigma to AWS Sigma in <b>2.5 months with zero errors</b>, designing
+              the migration plan, SQL replication logic and reconciliation process.</li>
+            <li>Built <b>30+</b> Power BI and Sigma dashboards in 4 months while maintaining a <b>50+</b>
+              dashboard portfolio for enterprise clients Fiserv, Clover and Fidelity.</li>
+            <li>Primary liaison across <b>8+</b> internal and client stakeholder teams, from BI and data
+              science to the Sigma vendor teams at Fiserv and Clover.</li>
+            <li class="nda">Client work under NDA, described here with no files published.</li>
+          </ul>
+        </article>
+
+        <article class="role">
+          <div>
+            <h3>Finance Analyst Intern</h3>
+            <span class="org">Brunk Industries</span>
+            <span class="when">Mar to Jun 2025, remote</span>
+          </div>
+          <ul>
+            <li>Built DCF models, revenue forecasts and cost-revenue analyses in Excel and Python,
+              informing <b>3 strategic expansion proposals</b> with <b>$500K+</b> projected revenue
+              impact, all approved and implemented.</li>
+            <li>Analysed SAP budget-versus-actual reports to isolate cost inefficiencies, driving a
+              <b>7% cost improvement</b> across manufacturing units.</li>
+            <li>Benchmarked <b>10 to 15</b> manufacturing companies across agriculture, laser and
+              mechanical parts, researching expansion into clean energy and insourcing.</li>
+            <li>Designed a composite part-level operations score, delivered to leadership and approved.
+              <a href="https://github.com/adam-elharouchi/portfolio/tree/main/04-strategic-consulting/brunk-industries-ops-scoring">Read the write-up</a></li>
+          </ul>
+        </article>
+
+        <article class="role">
+          <div>
+            <h3>Accounting and Finance Intern</h3>
+            <span class="org">Wafa IMA Assistance</span>
+            <span class="when">May to Jun 2024, Casablanca</span>
+          </div>
+          <ul>
+            <li>Recorded and organised daily financial transactions and supported the finance team’s
+              reporting cycle.</li>
+            <li>Assisted with budget preparation, financial projections and forecasting, plus day-to-day
+              accounting operations.</li>
+          </ul>
+        </article>
+
+      </div>
+
+      <ul class="lead-list">
+        <li><span class="r">Vice President and Director of Events</span> <span class="o">Boston Arab Society</span></li>
+        <li><span class="r">President</span> <span class="o">Hult Competition Hub, former</span></li>
+        <li><span class="r">President</span> <span class="o">Hult FC, former</span></li>
+        <li><span class="r">Head of Volunteers</span> <span class="o">HBS VCPE, former</span></li>
+        <li><span class="r">Raised $7.5K</span> <span class="o">The Home for Little Wanderers, Boston Marathon</span></li>
+      </ul>
+
+      <p class="aside">Club finance: the
+        <a href="https://github.com/adam-elharouchi/portfolio/tree/main/06-leadership/club-finance">budget workbooks</a>
+        behind Hult FC and the Boston Arab Society, with estimated against actual, per-event profit and
+        loss, and bank reconciliation.</p>
     </div>
-    <p class="lede">
-      Finance, business intelligence and my own venture — with the numbers each role actually
-      produced.
-    </p>
-
-    <div class="roles">
-
-      <article class="role">
-        <div class="role-top">
-          <h3>Founder</h3><span class="org">AnalytIQ</span>
-          <span class="when">Dec 2025 – Present · Cambridge, MA</span>
-        </div>
-        <ul>
-          <li>Built and scaled an AI analytics learning platform to <b>41 registered users across
-            4 professors and 5 classes</b>, generating <b>83 exercises</b> from their own course
-            material.</li>
-          <li>Architected the full stack — Flask, Supabase/PostgreSQL, GenAI orchestration — and
-            integrated <b>LTI 1.3</b> for LMS interoperability. Drove the product from 0 to V2
-            across dual professor and student portals.
-            <a href="#ventures">See the AnalytIQ write-up ↑</a></li>
-        </ul>
-      </article>
-
-      <article class="role">
-        <div class="role-top">
-          <h3>Business Intelligence &amp; Analyst Intern</h3><span class="org">Blue Green</span>
-          <span class="when">Sep – Dec 2025 · Hybrid</span>
-        </div>
-        <p class="prev">Promoted from Data Analyst &amp; Migration Intern · Jun – Sep 2025</p>
-        <ul>
-          <li>Project lead on a full-scale cloud data migration — <b>800+</b> workbooks, dashboards
-            and datasets from legacy GCP Sigma to AWS Sigma in <b>2.5 months with zero errors</b>,
-            designing the migration plan, SQL replication logic and QA/reconciliation process.</li>
-          <li>Built <b>30+</b> Power BI and Sigma dashboards in 4 months while maintaining a
-            <b>50+</b> dashboard portfolio for enterprise clients <b>Fiserv, Clover and Fidelity</b>.</li>
-          <li>Primary liaison across <b>8+</b> internal and client stakeholder teams — BI, data
-            science, technical and Sigma vendor teams at Fiserv and Clover; marketing, website and
-            analytics teams at Fidelity.</li>
-        </ul>
-        <p class="nda">Client work under NDA — described here, no files published.</p>
-      </article>
-
-      <article class="role">
-        <div class="role-top">
-          <h3>Finance Analyst Intern</h3><span class="org">Brunk Industries</span>
-          <span class="when">Mar – Jun 2025 · Remote</span>
-        </div>
-        <ul>
-          <li>Built DCF models, revenue forecasts and cost-revenue analyses in Excel and Python,
-            informing <b>3 strategic expansion proposals</b> with <b>$500K+</b> projected revenue
-            impact — all approved and implemented.</li>
-          <li>Analysed SAP budget-vs-actual reports to isolate cost inefficiencies, driving a
-            <b>7% cost improvement</b> across manufacturing units.</li>
-          <li>Benchmarked <b>10–15</b> manufacturing companies across agriculture, laser and
-            mechanical parts, researching expansion into clean energy and insourcing.</li>
-          <li>Designed a composite part-level operations score, delivered to leadership and
-            approved —
-            <a href="https://github.com/adam-elharouchi/portfolio/tree/main/04-strategic-consulting/brunk-industries-ops-scoring">see the write-up →</a></li>
-        </ul>
-      </article>
-
-      <article class="role">
-        <div class="role-top">
-          <h3>Accounting &amp; Finance Intern</h3><span class="org">Wafa IMA Assistance</span>
-          <span class="when">May – Jun 2024 · Casablanca, Morocco</span>
-        </div>
-        <ul>
-          <li>Recorded and organised daily financial transactions and supported the finance team's
-            reporting cycle.</li>
-          <li>Assisted with budget preparation, financial projections and forecasting, plus
-            day-to-day accounting operations and special projects.</li>
-        </ul>
-      </article>
-
-    </div>
-
-    <ul class="lead-list">
-      <li><span class="r">Vice President &amp; Director of Events</span> <span class="o">Boston Arab Society</span></li>
-      <li><span class="r">President</span> <span class="o">Hult Competition Hub (former)</span></li>
-      <li><span class="r">President</span> <span class="o">Hult FC (former)</span></li>
-      <li><span class="r">Head of Volunteers</span> <span class="o">HBS VCPE (former)</span></li>
-      <li><span class="r">Raised $7.5K</span> <span class="o">The Home for Little Wanderers · Boston Marathon</span></li>
-    </ul>
-
-    <p class="aside">
-      <b>Club finance:</b> the
-      <a href="https://github.com/adam-elharouchi/portfolio/tree/main/06-leadership/club-finance">budget workbooks</a>
-      behind Hult FC and the Boston Arab Society — estimated vs actual, per-event P&amp;L and bank
-      reconciliation.
-    </p>
   </section>
 
 </main>
 
-  <footer id="contact">
+<footer class="colophon" id="contact">
+  <div class="container">
+    <div>
     <p class="f-line">The analysis, and the thing that runs it.</p>
-    <p class="f-sub">
-      Open to financial analyst, business analyst and consulting roles from December 2026.
-    </p>
-    <div class="cta">
-      <a class="btn p" href="resume/Adam-El-Harouchi-Resume-Finance.pdf">Finance resume ↓</a>
-      <a class="btn" href="resume/Adam-El-Harouchi-Resume-Business-Analytics.pdf">Analytics resume ↓</a>
+    <p class="f-sub">Open to financial analyst, business analyst and consulting roles from
+      December 2026.</p>
+    <div class="acts">
+      <a class="btn btn--primary" href="resume/Adam-El-Harouchi-Resume-Finance.pdf">Finance resume</a>
+      <a class="btn" href="resume/Adam-El-Harouchi-Resume-Business-Analytics.pdf">Analytics resume</a>
     </div>
-    <div class="meta-links">
+    <div class="col-links">
       <a href="mailto:adamelharouchi5@gmail.com">adamelharouchi5@gmail.com</a>
       <a href="https://www.linkedin.com/in/adam-el-harouchi">LinkedIn</a>
       <a href="https://github.com/adam-elharouchi">GitHub</a>
       <a href="https://myanalytiq.com">myanalytiq.com</a>
     </div>
-    <div class="colophon">
-      <span>Adam El Harouchi · Boston</span>
+    </div>
+    <figure class="port">
+      <img src="assets/adam.jpg" width="760" height="951" loading="lazy" alt="Adam El Harouchi">
+      <figcaption>BBA Finance and Business Analytics (STEM), Hult International, Boston.</figcaption>
+    </figure>
+    <div class="col-end">
+      <span>Adam El Harouchi, Boston</span>
       <span>adam-elharouchi.github.io/portfolio</span>
     </div>
-  </footer>
+  </div>
+</footer>
 
-</div>
-
-<script src="assets/site.js?v=38ea44c8" defer></script>
+<script src="assets/site.js?v=b06b6bde" defer></script>
 </body>
 </html>
