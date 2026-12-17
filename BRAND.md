@@ -75,107 +75,107 @@ in today's fast-paced world · any sentence that would sit unchanged on someone 
 
 ## 3. Visual system
 
-### The form: a working paper, set editorially
+Rebuilt December 2026 on the **Almanac** register. The strategy above did not change; the
+material did.
 
-The page is organised the way an analyst's own file is. Two cover stories carry the things that
-are live and running; everything else is a **numbered schedule** — a ruled table where each row
-is `number · engagement · method · result`, the result right-aligned in mono so the figures
-line up down the page, and the caveats pulled out as **numbered footnotes** underneath rather
-than buried in body copy. The editorial half is what keeps it from reading as a spreadsheet:
-a serif display face, an asymmetric hero, a drop cap on the cover story, one pull quote.
+### The form: a reference book, not a brochure
 
-### Colour — warm paper, four domains
+The page is a printed document. A slate stock carries the page; a pale **sheet** is laid on it
+and the work is set on the sheet, the way an almanac prints a table. One register of seventeen
+rows in two groups, every figure right-aligned in mono, every caveat a numbered footnote
+beneath. Authority comes from rules and numerals, never from colour or ornament.
 
-**Light only, and never white.** The surface is `#FDFAF3` — paper, not screen. It sits warmer
-than the portrait's backdrop, so the photograph belongs on the page instead of being cut out
-of it, and the near-black ÆH mark needs no inversion.
+### Colour — cool slate, one signal
 
-Each domain owns one hue, carried through the rule above its
-heading, its row numbers and its figure column. Each has a **text shade** that passes contrast and a **line shade** used only for
-rules and fills.
+**Light only, and never white or cream.** OKLCH throughout, every neutral tinted toward hue 245
+so nothing is dead grey.
 
-| Domain | Text | Rule / fill | Tint | Carries |
-|---|---|---|---|---|
-| **Amber** | `#8A5509` | `#C47A14` / `#F0A92E` | `#FBEFD8` | Ventures, hero, primary CTA |
-| **Green** | `#1B6B4A` | `#2E9B6B` | `#E2F0E8` | Finance & Strategy |
-| **Blue** | `#1C5A96` | `#2E7CC4` | `#E1ECF7` | Data & Analytics |
-| **Slate** | `#2A2F37` | `#6B7280` | `#EDE8DC` | Experience & Leadership |
-| **Clay** | `#B4471F` | — | `#F9E7DF` | The limits — footnotes, caveats, the NDA note |
+| Token | Value | Job |
+|---|---|---|
+| `--color-paper` | `oklch(84% 0.012 245)` | the page's ground |
+| `--color-paper-2` | `oklch(81% 0.012 245)` | a band, a hovered row |
+| `--color-sheet` | `oklch(93.5% 0.008 245)` | the printed sheet the work sits on |
+| `--color-ink` | `oklch(16% 0.020 245)` | text, and the two ink bands |
+| `--color-ink-2` | `oklch(24% 0.018 245)` | running prose |
+| `--color-muted` | `oklch(38% 0.016 245)` | labels, captions, table heads |
+| `--color-rule` | `oklch(73% 0.013 240)` | hairlines between rows |
+| `--color-rule-2` | `oklch(32% 0.018 240)` | the one firm rule under a head |
+| `--color-accent` | `oklch(45% 0.180 350)` | **the signal** |
 
-Clay is the one hue that is not a domain. It marks **what the work does not prove** — every
-footnote, every caveat, the hero kicker. Giving the limits their own colour is the palette
-agreeing with voice rule 2.
+The magenta is a chart's print colour, not a brand fill. It holds **under 5% of any screen**:
+the primary control, link underlines, the active tab and nav item, and the footnote
+superscripts. Nothing else. There is no per-section hue any more — one register means one voice.
 
-Colour is scoped in CSS, not repeated by hand: a section sets `--accent`, `--accent-line`,
-`--accent-fill` and `--accent-soft`, and every component inside it inherits them.
+**Colour never carries meaning alone.** Every section is named in words, every footnote marker
+is a numeral before it is a colour.
 
-**Colour never carries meaning alone** — every section is named in words and numbered, and
-every footnote marker is a numeral before it is a colour.
-
-**Measured contrast** — computed on the pairs actually used, not estimated. Lowest is **4.6:1**
-against a 4.5:1 requirement for body text. The `*-line` shades are below that and are therefore
-used **only** for rules, borders and fills, which answer to the 3:1 non-text bar.
+**Measured contrast**, read off the live page rather than estimated. Lowest pair is **4.88:1**
+against a 3:1 bar for a focus ring, and **5.58:1** for the smallest body text against 4.5:1.
 
 | Pair | Ratio |
 |---|---|
-| `--ink` `#191714` on paper | 17.2:1 |
-| `--ink-2` `#55504A` on paper | 7.7:1 |
-| `--ink-3` `#7A7265` on paper (smallest text on the page) | 4.6:1 |
-| slate on paper | 12.9:1 |
-| blue on paper · on its own tint | 6.8:1 · 5.9:1 |
-| green on paper · on its own tint | 6.2:1 · 5.5:1 |
-| amber text on paper · on its own tint | 6.0:1 · 5.5:1 |
-| clay on paper | 5.2:1 |
-| footnote text `#6B3A26` on clay tint | 7.8:1 |
-| panel text `#6A4A12` on amber tint | 7.1:1 |
-| `#2B1A02` on the amber fill (primary CTA) | 8.3:1 |
+| project name on the sheet | 16.0:1 |
+| footnote and method text on the sheet | 13.6:1 |
+| row description, folio, table heads, row numbers on the sheet | 8.3:1 |
+| magenta superscripts and footnote numerals on the sheet | 6.8:1 |
+| hero lede and nav links on the paper | 10.1:1 |
+| prose on a paper-2 band | 9.2:1 |
+| spec labels and pull-quote attributions on a paper-2 band | 5.6:1 |
+| primary button text on the magenta fill | 7.6:1 |
+| text and links on the ink bands | 16.0:1 |
+| the closing line's sub-text and colophon on ink | 8.2:1 |
+| focus ring on the paper | 4.9:1 |
+| focus ring on the ink bands | 16.0:1 |
 
-Two earlier values failed and were replaced: `--text-faint` at `#6B7482` measured 3.6–4.2:1,
-and the first `--ink-3` at `#8B8375` measured 3.6:1. Raw amber `#C47A14` is 3.3:1 on paper and
-is never used as text.
+The ring turns from magenta to sheet on the two ink bands, where the magenta falls to 2.45:1.
 
 ### Type — three families, three jobs
 
-- **Fraunces** (variable serif, optical size 120) — display only: the headline, section titles,
-  project names, figures, pull quotes, the drop cap. It supplies the editorial half of the form.
-- **Archivo** — body and UI. The grotesque closest to the heavy geometry of the ÆH mark.
-- **JetBrains Mono** — anything that is a measurement: the figure column, row numbers, dates,
-  method labels, section tags, captions. If it is mono, it is data.
+- **Hanken Grotesk** (500, 600) — every heading, the wordmark, controls, nav. The grotesk sets
+  structure. The serif never sets a head.
+- **Newsreader** (400, 500, italic) — body, ledes, labels, captions and table heads. Labels are
+  the body face a step smaller, sentence case, **never tracked and never mono**.
+- **IBM Plex Mono** (400, 500) — numerals only, tabular, right-aligned, decimals in line. If it
+  is mono, it is a measurement.
 
-Three families is one more than the usual ceiling, and it is deliberate: the mono is a data
-marker rather than a voice, and the serif appears only at display sizes. Weights: 400, 600, 700.
-Body 17px at 1.62, measure capped at 62 characters.
+Three families, one of them an outlier with a single role. Body 16px at 1.55.
 
 ### Space, shape, depth
 
-4px base: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96.
-Radius **3 / 4 / 5px**, plus a pill for buttons — tight, because precise reads in the corners.
-Structure is carried by **rules**, not shadows; the page has no shadows at all. Content column
-caps at 1080px.
+4px base: 2 · 4 · 8 · 12 · 16 · 24 · 40 · 64 · 96 · 144. **Square corners**, 2px at most on a
+control. No cards and no shadows at all: depth is a rule and a paper step. Two rule weights,
+1px hairline and 2px bar, and nothing heavier. Container caps at 1440px with 64px gutters.
 
 ### Imagery
 
-One photograph, in full colour, framed by a single hairline rule and nothing else. Product work appears as framed **plates** (a numbered screenshot with a mono
-caption), the same convention a report uses for an exhibit.
+Everything shown is Adam's own. The portrait runs **full colour** on the closing ink band; the
+AnalytIQ screens and the three notebook plots sit in **plates** — a sheet-coloured mat, a 1px
+inset keyline, a caption carrying a fact. Charts keep their true colours, because the colours
+are data. The theme's muted photo treatment is deliberately not applied to either.
 
 ### Motion
-180ms for feedback, 300ms for transitions, one curve: `cubic-bezier(.2,.8,.2,1)`.
-Motion explains a state change or it does not happen. `prefers-reduced-motion` is honoured, and
-the reveal has three independent paths to visible so nothing can stay hidden.
+
+The theme's own register is still. One quiet entrance was kept because it was asked for: an 8px
+rise over 420ms, staggered 35ms down the register's rows so the table draws its own rules in.
+After that, nothing moves but state. `prefers-reduced-motion` is honoured, and the page renders
+complete with scripting off.
 
 ---
 
 ## 4. The signature element
 
-**The numbered schedule row.** `01 · TechnoGlobal · US GAAP · $141M¹` — a serif name, a mono
-method, a right-aligned figure in the domain's colour, and a superscript pointing at the
-footnote that says where the figure stops being trustworthy.
+**The caveat column.** Every row in the register ends in a figure, and every figure that is
+bounded ends in a magenta superscript pointing at the footnote that says where it stops being
+trustworthy — `01  TechnoGlobal  US GAAP  $141M¹`. Hovering or focusing the row lights its own
+footnote.
 
-It is the one detail that would identify the page with the logo removed, and it repeats
-everywhere: the figures band under the hero, the two schedules, the roles in Experience. The
-same rule, 3px and in the domain's colour, sits above every section heading. The
-footnote marker is the part that matters — the layout itself promises that every number has a
-limit printed under it.
+Its proof is the one chart set large: a gradient-boosting feature importance plot where Release
+Clause carries 0.68 of the model's weight. A release clause is a multiple of market value, which
+is the thing being predicted. The chart is the evidence that R² .992 is leakage, published by
+the person whose model it is.
+
+That is the whole argument of the page made visible: the layout itself promises that every
+number has its limit printed underneath.
 
 ---
 
@@ -184,7 +184,7 @@ limit printed under it.
 | | |
 |---|---|
 | Favicon / app icon | ÆH monogram, `assets/favicon.png`, legible at 16px |
-| Portrait | `assets/adam.jpg`, head and shoulders, **full colour** against the warm paper |
+| Portrait | `assets/adam.jpg`, **full colour**, closing the page on the ink band |
 | Social preview | 1200×630, mark on paper with the headline |
-| Resume PDFs | Finance and Analytics, both linked from the hero and the footer |
+| Resume PDFs | Finance and Analytics, both in the hero and the close |
 | LinkedIn / GitHub | Same headline wording as the hero, so the story matches |
